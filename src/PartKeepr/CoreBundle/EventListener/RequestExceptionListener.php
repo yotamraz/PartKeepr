@@ -11,9 +11,10 @@ namespace PartKeepr\CoreBundle\EventListener;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use PartKeepr\DoctrineReflectionBundle\Exception\EntityInUseException;
 use PartKeepr\DoctrineReflectionBundle\Services\DeletionService;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\GetResponseForExceptionEvent;
-use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 /**
  * Handle referential integrity errors.
@@ -21,11 +22,6 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 class RequestExceptionListener
 {
     const FORMAT = 'jsonld';
-
-    /**
-     * @var NormalizerInterface
-     */
-    private $normalizer;
 
     /**
      * @var object IRI converter service (was Dunglas\ApiBundle\Api\IriConverter)
@@ -38,11 +34,9 @@ class RequestExceptionListener
     private $deletionService;
 
     public function __construct(
-        ?NormalizerInterface $normalizer = null,
         $iriConverter = null,
         ?DeletionService $deletionService = null
     ) {
-        $this->normalizer = $normalizer;
         $this->iriConverter = $iriConverter;
         $this->deletionService = $deletionService;
     }
@@ -78,6 +72,18 @@ class RequestExceptionListener
 
             $event->setResponse(new Response(
                 json_encode($data),
+                $status,
+                $headers
+            ));
+        } else {
+            if ($exception instanceof HttpException) {
+                $status = $exception->getStatusCode();
+                $headers = $exception->getHeaders();
+            } else {
+                $status = Response::HTTP_INTERNAL_SERVER_ERROR;
+            }
+            $event->setResponse(new JsonResponse(
+                ['message' => $exception->getMessage()],
                 $status,
                 $headers
             ));
