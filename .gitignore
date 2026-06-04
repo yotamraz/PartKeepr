@@ -43,3 +43,11 @@ app/config/parameters_setup.php
 !.keep
 !app/logs/.htaccess
 !app/logs/ignore.json
+
+# Python/pytest testing artifacts
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
