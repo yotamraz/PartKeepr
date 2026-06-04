@@ -7,24 +7,22 @@ use PartKeepr\CoreBundle\Entity\BaseEntity;
 
 /**
  * Holds a project attachment.
- *
- * @ORM\Table(uniqueConstraints={@ORM\UniqueConstraint(name="cronjob", columns={"cronjob"})})
- * @ORM\Entity
- **/
+ */
+#[ORM\Table]
+#[ORM\UniqueConstraint(name: 'cronjob', columns: ['cronjob'])]
+#[ORM\Entity]
 class CronLogger extends BaseEntity
 {
     /**
-     * @ORM\Column(type="datetime")
-     *
      * @var \DateTime
      */
+    #[ORM\Column(type: 'datetime')]
     private $lastRunDate;
 
     /**
-     * @ORM\Column(type="string")
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string')]
     private $cronjob;
 
     /**

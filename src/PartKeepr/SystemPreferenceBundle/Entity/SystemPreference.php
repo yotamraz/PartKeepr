@@ -14,34 +14,29 @@ use Symfony\Component\Serializer\Annotation\Groups;
  * specify the key and value himself.
  *
  * Note that values are stored internally as serialized PHP values to keep their type.
- *
- * @ORM\Entity
- * @TargetService(uri="/api/system_preferences")
- * @IgnoreIds()
- **/
+ */
+#[ORM\Entity]
+#[TargetService(uri: '/api/system_preferences')]
+#[IgnoreIds]
 class SystemPreference
 {
     /**
      * Defines the key of the system preference.
      *
-     * @ORM\Column(type="string",length=255)
-     * @ORM\Id()
-     *
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string', length: 255)]
+    #[ORM\Id]
+    #[Groups(['default'])]
     private $preferenceKey;
 
     /**
      * Defines the value. Note that the value is internally stored as a serialized string.
      *
-     * @ORM\Column(type="text")
-     *
-     * @Groups({"default"})
-     *
      * @var mixed
      */
+    #[ORM\Column(type: 'text')]
+    #[Groups(['default'])]
     private $preferenceValue;
 
     /**

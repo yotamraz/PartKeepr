@@ -9,65 +9,53 @@ use PartKeepr\DoctrineReflectionBundle\Annotation\TargetService;
 use PartKeepr\PartBundle\Entity\Part;
 use Symfony\Component\Serializer\Annotation\Groups;
 
-/**
- * @ORM\Entity
- * @ORM\HasLifecycleCallbacks
- * @TargetService(uri="/api/stock_entries")
- */
+#[ORM\Entity]
+#[ORM\HasLifecycleCallbacks]
+#[TargetService(uri: '/api/stock_entries')]
 class StockEntry extends BaseEntity
 {
-    /**
-     * @ORM\Column(type="integer")
-     * @Groups({"default"})
-     */
+    #[ORM\Column(type: 'integer')]
+    #[Groups(['default'])]
     private $stockLevel;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PartKeepr\PartBundle\Entity\Part", inversedBy="stockLevels")
-     * @Groups({"default"})
-     */
+    #[ORM\ManyToOne(targetEntity: Part::class, inversedBy: 'stockLevels')]
+    #[Groups(['default'])]
     private $part;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PartKeepr\AuthBundle\Entity\User")
-     * @Groups({"default"})
-     */
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    #[Groups(['default'])]
     private $user;
 
     /**
      * The price per item.
      *
-     * @ORM\Column(type="decimal",precision=13,scale=4,nullable=true)
-     * @Groups({"default"})
-     *
      * @var float
      */
+    #[ORM\Column(type: 'decimal', precision: 13, scale: 4, nullable: true)]
+    #[Groups(['default'])]
     private $price;
 
     /**
-     * @ORM\Column(type="datetime")
-     * @Groups({"default"})
-     *
      * @var \DateTime
      */
+    #[ORM\Column(type: 'datetime')]
+    #[Groups(['default'])]
     private $dateTime;
 
     /**
      * Indicates if the stock level is a correction entry.
      *
-     * @ORM\Column(type="boolean")
-     * @Groups({"default"})
-     *
      * @var bool
      */
+    #[ORM\Column(type: 'boolean')]
+    #[Groups(['default'])]
     private $correction;
 
     /**
-     * @ORM\Column(type="string",nullable=true)
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string', nullable: true)]
+    #[Groups(['default'])]
     private $comment;
 
     /**
@@ -207,9 +195,8 @@ class StockEntry extends BaseEntity
 
     /**
      * If the stock level is negative, we can't have a price.
-     *
-     * @ORM\PrePersist
      */
+    #[ORM\PrePersist]
     public function checkPrice()
     {
         if ($this->getStockLevel() < 0 && $this->getPrice() !== null) {
