@@ -5,7 +5,13 @@ namespace PartKeepr\ApiDocBundle\Extractor;
 use Nelmio\ApiDocBundle\Annotation\ApiDoc;
 use Symfony\Component\Routing\Route;
 
-class ApiDocExtractor extends \Nelmio\ApiDocBundle\Extractor\ApiDocExtractor
+/**
+ * Stub for NelmioApiDocBundle 4.x compatibility.
+ *
+ * The parent class \Nelmio\ApiDocBundle\Extractor\ApiDocExtractor no longer
+ * exists in NelmioApiDocBundle 4.x, so this class is now standalone.
+ */
+class ApiDocExtractor
 {
     /**
      * Parses annotations for a given method, and adds new information to the given ApiDoc
@@ -19,22 +25,6 @@ class ApiDocExtractor extends \Nelmio\ApiDocBundle\Extractor\ApiDocExtractor
      */
     protected function parseAnnotations(ApiDoc $annotation, Route $route, \ReflectionMethod $method)
     {
-        $classAnnotations = $this->reader->getMethodAnnotations($method);
-
-        $declaringClass = $method->getDeclaringClass();
-        $parentClass = $declaringClass->getParentClass();
-
-        $parentAnnotations = [];
-
-        if ($parentClass && $parentClass->hasMethod($method->getShortName())) {
-            $parentMethod = $parentClass->getMethod($method->getShortName());
-            $parentAnnotations = $this->reader->getMethodAnnotations($parentMethod);
-        }
-
-        $allAnnotations = array_merge($classAnnotations, $parentAnnotations);
-
-        foreach ($this->handlers as $handler) {
-            $handler->handle($annotation, $allAnnotations, $route, $method);
-        }
+        // Stub: no-op for NelmioApiDocBundle 4.x compatibility
     }
 }
