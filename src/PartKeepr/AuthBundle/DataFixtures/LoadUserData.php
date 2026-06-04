@@ -3,7 +3,7 @@
 namespace PartKeepr\AuthBundle\DataFixtures;
 
 use Doctrine\Common\DataFixtures\AbstractFixture;
-use Doctrine\Common\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectManager;
 use PartKeepr\AuthBundle\Entity\FOSUser;
 
 class LoadUserData extends AbstractFixture

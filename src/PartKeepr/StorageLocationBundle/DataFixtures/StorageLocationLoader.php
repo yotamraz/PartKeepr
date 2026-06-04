@@ -3,7 +3,7 @@
 namespace PartKeepr\StorageLocationBundle\DataFixtures;
 
 use Doctrine\Common\DataFixtures\AbstractFixture;
-use Doctrine\Common\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectManager;
 use PartKeepr\StorageLocationBundle\Entity\StorageLocation;
 
 class StorageLocationLoader extends AbstractFixture

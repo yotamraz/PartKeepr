@@ -3,7 +3,7 @@
 namespace PartKeepr\PartBundle\DataFixtures;
 
 use Doctrine\Common\DataFixtures\AbstractFixture;
-use Doctrine\Common\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectManager;
 use PartKeepr\DoctrineReflectionBundle\Filter\Filter;
 use PartKeepr\PartBundle\Entity\MetaPartParameterCriteria;
 use PartKeepr\PartBundle\Entity\Part;

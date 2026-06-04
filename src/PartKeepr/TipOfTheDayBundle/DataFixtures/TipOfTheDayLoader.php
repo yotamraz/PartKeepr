@@ -3,7 +3,7 @@
 namespace PartKeepr\TipOfTheDayBundle\DataFixtures;
 
 use Doctrine\Common\DataFixtures\AbstractFixture;
-use Doctrine\Common\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectManager;
 use PartKeepr\TipOfTheDayBundle\Entity\TipOfTheDay;
 
 class TipOfTheDayLoader extends AbstractFixture

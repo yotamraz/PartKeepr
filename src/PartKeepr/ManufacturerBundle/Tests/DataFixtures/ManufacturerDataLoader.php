@@ -3,7 +3,7 @@
 namespace PartKeepr\ManufacturerBundle\Tests\DataFixtures;
 
 use Doctrine\Common\DataFixtures\AbstractFixture;
-use Doctrine\Common\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectManager;
 use PartKeepr\ManufacturerBundle\Entity\Manufacturer;
 
 class ManufacturerDataLoader extends AbstractFixture
