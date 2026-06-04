@@ -9,9 +9,9 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 class SyncTipsCommand extends Command
 {
-    private ContainerInterface $container;
+    private ?ContainerInterface $container;
 
-    public function __construct(ContainerInterface $container)
+    public function __construct(?ContainerInterface $container = null)
     {
         $this->container = $container;
         parent::__construct();
