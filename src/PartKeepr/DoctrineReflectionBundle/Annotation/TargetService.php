@@ -11,7 +11,7 @@ use Attribute;
 #[Attribute(Attribute::TARGET_CLASS)]
 class TargetService
 {
-    public string $uri;
+    public string $uri = '';
 
     /**
      * @param string|array $uri
@@ -19,7 +19,7 @@ class TargetService
     public function __construct(string|array $uri = '')
     {
         if (is_array($uri)) {
-            $this->uri = $uri['value'] ?? '';
+            $this->uri = $uri['uri'] ?? $uri['value'] ?? '';
         } else {
             $this->uri = $uri;
         }

@@ -14,10 +14,14 @@ use Attribute;
 #[Attribute(Attribute::TARGET_PROPERTY)]
 class VirtualOneToMany
 {
-    public string $target;
+    public string $target = '';
 
-    public function __construct(string $target = '')
+    public function __construct(string|array $target = '')
     {
-        $this->target = $target;
+        if (is_array($target)) {
+            $this->target = $target['target'] ?? $target['value'] ?? '';
+        } else {
+            $this->target = $target;
+        }
     }
 }
