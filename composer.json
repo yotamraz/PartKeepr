@@ -39,39 +39,35 @@
     }
     ],
   "require": {
-    "php": ">=5.6.0",
+    "php": ">=8.1",
     "fr3d/ldap-bundle": "dev-master",
-    "symfony/symfony": "~2.7",
-    "incenteev/composer-parameter-handler": "~2.0",
-    "doctrine/orm": "~2.5",
-    "doctrine/doctrine-bundle": "~1.6",
-    "twig/extensions": "*",
-    "twig/twig": "~1.35",
-    "symfony/assetic-bundle": "~2.8.2",
-    "symfony/swiftmailer-bundle": "~2.3",
+    "symfony/symfony": "5.4.*",
+    "doctrine/orm": "^2.14",
+    "doctrine/doctrine-bundle": "^2.7",
+    "doctrine/annotations": "^1.14",
+    "twig/twig": "^3.0",
+    "symfony/swiftmailer-bundle": "^3.5",
     "symfony/monolog-bundle": "~2.4",
-    "sensio/distribution-bundle": "~4.0.0",
-    "sensio/framework-extra-bundle": "~3.0",
-    "nelmio/api-doc-bundle": "~2.9@dev",
-    "friendsofsymfony/rest-bundle": "~1.7.1",
+    "sensio/framework-extra-bundle": "^6.0",
+    "nelmio/api-doc-bundle": "^4.0",
+    "friendsofsymfony/rest-bundle": "^3.0",
     "partkeepr/extjs6": "dev-master",
     "fortawesome/font-awesome": "4.*",
-    "doctrine/doctrine-fixtures-bundle": "2.2.*",
+    "doctrine/doctrine-fixtures-bundle": "^3.4",
     "dunglas/api-bundle": "dev-master#b30de689f94410c7dc0e449f2ecc15cfa8e70f54",
     "brainbits/fugue-icons-bundle": "^3.5",
     "imagine/imagine": "^0.6.2",
     "ramsey/uuid": "^3.1.0",
     "moontoast/math": "^1.1",
-    "doctrine/migrations": "dev-master",
-    "doctrine/doctrine-migrations-bundle": "dev-master",
-    "stof/doctrine-extensions-bundle": "~1.1@dev",
-    "friendsofsymfony/user-bundle": "~2.0@dev",
+    "doctrine/migrations": "^3.0",
+    "doctrine/doctrine-migrations-bundle": "^3.0",
+    "stof/doctrine-extensions-bundle": "^1.7",
+    "friendsofsymfony/user-bundle": "^2.2",
     "escapestudios/wsse-authentication-bundle": "dev-advancedUserInterface",
     "atelierspierrot/famfamfam-silk-sprite": "^1.0",
     "reputation-vip/composer-assets-installer": "^1.0",
     "partkeepr/remote-file-loader": "dev-master",
     "nfq-alpha/sprite-bundle": "dev-min-image-fix",
-    "symfony/property-access": "^2.7",
     "sonata-project/exporter": "^1.4",
     "knplabs/knp-gaufrette-bundle": "^0.2.0",
     "phpseclib/phpseclib": "~2.0",
@@ -80,29 +76,20 @@
     "guzzlehttp/guzzle": "6.2.2"
   },
   "require-dev": {
-    "phpunit/phpunit": "5.5",
-    "codeclimate/php-test-reporter": "dev-master",
-    "liip/functional-test-bundle": "~1.1",
-    "phing/phing": "2.*"
+    "phpunit/phpunit": "^10.0",
+    "liip/functional-test-bundle": "^4.0",
+    "phing/phing": "^3.0"
   },
   "autoload": {
-    "psr-0": {
-      "": "src/",
-      "PartKeepr": "src/backend"
+    "psr-4": {
+      "PartKeepr\\": "src/PartKeepr/",
+      "": "src/"
     }
   },
   "minimum-stability": "stable",
   "scripts": {
-    "post-install-cmd": [
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::buildBootstrap",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::installAssets",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::installRequirementsFile"
-    ],
-    "post-update-cmd": [
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::buildBootstrap",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::installAssets",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::installRequirementsFile"
-    ]
+    "post-install-cmd": [],
+    "post-update-cmd": []
   },
   "extra": {
     "symfony-assets-install": "relative",
