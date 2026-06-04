@@ -36,5 +36,9 @@ services:
             - "@serializer.mapping.class_metadata_factory"
             - null
             - "@serializer.property_accessor"
+            - null
+            - null
+            - null
+            - circular_reference_limit: 5
         tags:
             - { name: serializer.normalizer, priority: -1 }
