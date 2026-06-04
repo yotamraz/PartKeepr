@@ -9,14 +9,15 @@ use PartKeepr\CoreBundle\Entity\BaseEntity;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
- * @ORM\MappedSuperclass()
- * @ORM\Table(indexes={@ORM\Index(columns={"lft"}),@ORM\Index(columns={"rgt"})})
- *
  * Represents an abstract category. This class isn't directly usable; you need to inherit it to take advantage of
  * the AbstractCategoryManager.
  *
  * If you are interested on how NestedSets work, please read http://en.wikipedia.org/wiki/Nested_set_model
  */
+#[ORM\MappedSuperclass]
+#[ORM\Table]
+#[ORM\Index(columns: ['lft'])]
+#[ORM\Index(columns: ['rgt'])]
 abstract class AbstractCategory extends BaseEntity
 {
     /**
@@ -29,64 +30,54 @@ abstract class AbstractCategory extends BaseEntity
     /**
      * The "left" property of the nested set.
      *
-     * @ORM\Column(type="integer")
-     *
-     * @Gedmo\TreeLeft
-     *
      * @var int
      */
+    #[ORM\Column(type: 'integer')]
+    #[Gedmo\TreeLeft]
     private $lft;
 
     /**
      * The "right" property of the nested set.
      *
-     * @ORM\Column(type="integer")
-     *
-     * @Gedmo\TreeRight
-     *
      * @var int
      */
+    #[ORM\Column(type: 'integer')]
+    #[Gedmo\TreeRight]
     private $rgt;
 
     /**
-     * @Gedmo\TreeLevel
-     * @ORM\Column(name="lvl", type="integer")
-     *
      * @var int
      */
+    #[Gedmo\TreeLevel]
+    #[ORM\Column(name: 'lvl', type: 'integer')]
     private $lvl;
 
-    /**
-     * @Gedmo\TreeRoot
-     * @ORM\Column(name="root", type="integer", nullable=true)
-     */
+    #[Gedmo\TreeRoot]
+    #[ORM\Column(name: 'root', type: 'integer', nullable: true)]
     private $root;
 
     /**
      * The name of the category.
      *
-     * @ORM\Column(length=128)
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(length: 128)]
+    #[Groups(['default'])]
     private $name;
 
     /**
      * The description of the category.
      *
-     * @ORM\Column(type="text",nullable=true)
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'text', nullable: true)]
+    #[Groups(['default'])]
     private $description;
 
     /**
-     * @Groups({"default"})
-     *
      * @var bool
      */
+    #[Groups(['default'])]
     public $expanded = true;
 
     public function __construct()
