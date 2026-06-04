@@ -17,11 +17,11 @@ dunglas_api:
 
 doctrine:
     dbal:
-        default_connection: %testdb%
+        default_connection: '%testdb%'
         connections:
             sqlite:
                 driver:   pdo_sqlite
-                path:     %kernel.cache_dir%/test.db
+                path:     '%kernel.cache_dir%/test.db'
                 charset:    UTF8
             mysql:
                 driver:     pdo_mysql
@@ -43,7 +43,7 @@ doctrine:
 stof_doctrine_extensions:
     default_locale: en_US
     orm:
-        %testdb%:
+        '%testdb%':
             tree: true
 
 liip_functional_test:

@@ -1,12 +1,12 @@
 # Doctrine Configuration
 doctrine:
     dbal:
-        driver:   %database_driver%
-        host:     %database_host%
-        port:     %database_port%
-        dbname:   %database_name%
-        user:     %database_user%
-        password: %database_password%
+        driver:   '%database_driver%'
+        host:     '%database_host%'
+        port:     '%database_port%'
+        dbname:   '%database_name%'
+        user:     '%database_user%'
+        password: '%database_password%'
         charset:  UTF8
         server_version: 5.6
 
@@ -15,12 +15,12 @@ doctrine:
         # path:     %database_path%
 
     orm:
-        auto_generate_proxy_classes: %kernel.debug%
+        auto_generate_proxy_classes: '%kernel.debug%'
         connection: ~
         auto_mapping: true
-        metadata_cache_driver: %cache.doctrine%
-        query_cache_driver: %cache.doctrine%
-        result_cache_driver: %cache.doctrine%
+        metadata_cache_driver: '%cache.doctrine%'
+        query_cache_driver: '%cache.doctrine%'
+        result_cache_driver: '%cache.doctrine%'
         mappings:
           gedmo_tree:
             type: attribute
@@ -48,7 +48,7 @@ doctrine:
             type: attribute
 
 doctrine_migrations:
-    dir_name: %kernel.root_dir%/../src/PartKeepr/CoreBundle/DoctrineMigrations
+    dir_name: '%kernel.root_dir%/../src/PartKeepr/CoreBundle/DoctrineMigrations'
     namespace: PartKeepr\CoreBundle\DoctrineMigrations
     table_name: SchemaVersions
     name: Application Migrations
