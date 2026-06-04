@@ -251,7 +251,7 @@ $container->setParameter('partkeepr.upload.limit', false);
 /**
  * Specifies the PartKeepr data directory
  */
-$container->setParameter('partkeepr.filesystem.data_directory', '%kernel.root_dir%/../data/');
+$container->setParameter('partkeepr.filesystem.data_directory', '%kernel.project_dir%/data/');
 
 /**
  * Specifies if PartKeepr should check for non-running cronjobs

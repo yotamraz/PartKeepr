@@ -45,7 +45,7 @@ doctrine:
             type: attribute
 
 doctrine_migrations:
-    dir_name: '%kernel.root_dir%/../src/PartKeepr/CoreBundle/DoctrineMigrations'
+    dir_name: '%kernel.project_dir%/src/PartKeepr/CoreBundle/DoctrineMigrations'
     namespace: PartKeepr\CoreBundle\DoctrineMigrations
     table_name: SchemaVersions
     name: Application Migrations
