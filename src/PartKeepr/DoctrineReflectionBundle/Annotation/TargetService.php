@@ -4,13 +4,24 @@ namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
 use Attribute;
 
+/**
+ * @Annotation
+ * @Target({"CLASS"})
+ */
 #[Attribute(Attribute::TARGET_CLASS)]
-final class TargetService
+class TargetService
 {
     public string $uri;
 
-    public function __construct(string $uri = '')
+    /**
+     * @param string|array $uri
+     */
+    public function __construct(string|array $uri = '')
     {
-        $this->uri = $uri;
+        if (is_array($uri)) {
+            $this->uri = $uri['value'] ?? '';
+        } else {
+            $this->uri = $uri;
+        }
     }
 }

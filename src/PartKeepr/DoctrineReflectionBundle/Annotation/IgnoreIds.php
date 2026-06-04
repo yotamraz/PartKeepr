@@ -4,7 +4,11 @@ namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
 use Attribute;
 
+/**
+ * @Annotation
+ * @Target({"CLASS"})
+ */
 #[Attribute(Attribute::TARGET_CLASS)]
-final class IgnoreIds
+class IgnoreIds
 {
 }

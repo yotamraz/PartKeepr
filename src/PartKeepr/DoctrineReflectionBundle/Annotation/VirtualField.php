@@ -4,8 +4,12 @@ namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
 use Attribute;
 
+/**
+ * @Annotation
+ * @Target({"PROPERTY"})
+ */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final class VirtualField
+class VirtualField
 {
     public string $type;
 

@@ -6,8 +6,11 @@ use Attribute;
 
 /**
  * Tells the system to pass the association by reference and not by value.
+ *
+ * @Annotation
+ * @Target({"PROPERTY"})
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final class ByReference
+class ByReference
 {
 }
