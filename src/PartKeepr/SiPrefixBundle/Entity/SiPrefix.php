@@ -12,57 +12,50 @@ use Symfony\Component\Validator\Constraints as Assert;
  * Represents an SI Prefix.
  *
  * @link http://en.wikipedia.org/wiki/Metric_prefix
- *
- * @ORM\Entity
- * @TargetService(uri="/api/si_prefixes")
  */
+#[ORM\Entity]
+#[TargetService(uri: '/api/si_prefixes')]
 class SiPrefix extends BaseEntity
 {
     /**
      * The prefix name of the Si-Prefix (e.g. yotta, deca, deci, centi).
      *
-     * @ORM\Column(type="string")
-     *
-     * @Assert\Type(type="string")
-     * @Assert\NotBlank(message="siprefix.prefix.not_blank")
-     *
      * @var string
-     * @Groups({"default"})
      */
+    #[ORM\Column(type: 'string')]
+    #[Assert\Type(type: 'string')]
+    #[Assert\NotBlank(message: 'siprefix.prefix.not_blank')]
+    #[Groups(['default'])]
     private $prefix;
 
     /**
      * The symbol of the Si-Prefix (e.g. m, M, G).
      *
-     * @ORM\Column(type="string",length=2)
-     *
-     * @Assert\Type(type="string")
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string', length: 2)]
+    #[Assert\Type(type: 'string')]
+    #[Groups(['default'])]
     private $symbol;
 
     /**
      * The exponent of the Si-Prefix (e.g. milli = 10^-3).
      *
-     * @ORM\Column(type="integer")
-     * @Assert\Type(type="integer")
-     * @Groups({"default"})
-     *
      * @var int
      */
+    #[ORM\Column(type: 'integer')]
+    #[Assert\Type(type: 'integer')]
+    #[Groups(['default'])]
     private $exponent;
 
     /**
      * The base of the Si-Prefix (e.g. 2^-3).
      *
-     * @ORM\Column(type="integer")
-     * @Assert\Type(type="integer")
-     * @Groups({"default"})
-     *
      * @var int
      */
+    #[ORM\Column(type: 'integer')]
+    #[Assert\Type(type: 'integer')]
+    #[Groups(['default'])]
     private $base;
 
     /**

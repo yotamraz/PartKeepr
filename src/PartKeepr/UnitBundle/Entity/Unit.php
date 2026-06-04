@@ -12,51 +12,44 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * This object represents an unit. Units can be: Volt, Hertz etc.
- *
- * @ORM\Entity
- * @TargetService(uri="/api/units")
- **/
+ */
+#[ORM\Entity]
+#[TargetService(uri: '/api/units')]
 class Unit extends BaseEntity
 {
     /**
      * The name of the unit (e.g. Volts, Ampere, Farad, Metres).
      *
-     * @ORM\Column(type="string")
-     * @Groups({"default"})
-     * @Assert\Type(type="string")
-     * @Assert\NotBlank(message="unit.name.not_blank")
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string')]
+    #[Groups(['default'])]
+    #[Assert\Type(type: 'string')]
+    #[Assert\NotBlank(message: 'unit.name.not_blank')]
     private $name;
 
     /**
      * The symbol of the unit (e.g. V, A, F, m).
      *
-     * @ORM\Column(type="string")
-     * @Groups({"default"})
-     * @Assert\Type(type="string")
-     * @Assert\NotBlank(message="unit.symbol.not_blank")
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string')]
+    #[Groups(['default'])]
+    #[Assert\Type(type: 'string')]
+    #[Assert\NotBlank(message: 'unit.symbol.not_blank')]
     private $symbol;
 
     /**
      * Defines the allowed SiPrefixes for this parameter unit.
      *
-     * @ORM\ManyToMany(targetEntity="PartKeepr\SiPrefixBundle\Entity\SiPrefix")
-     * @ORM\JoinTable(name="UnitSiPrefixes",
-     *            joinColumns={@ORM\JoinColumn(name="unit_id", referencedColumnName="id")},
-     *            inverseJoinColumns={@ORM\JoinColumn(name="siprefix_id", referencedColumnName="id")}
-     *            )
-     * @Groups({"default"})
-     * @Assert\All({
-     *      @Assert\Type(type="PartKeepr\SiPrefixBundle\Entity\SiPrefix")
-     * })
-     *
      * @var ArrayCollection
      */
+    #[ORM\ManyToMany(targetEntity: SiPrefix::class)]
+    #[ORM\JoinTable(name: 'UnitSiPrefixes')]
+    #[ORM\JoinColumn(name: 'unit_id', referencedColumnName: 'id')]
+    #[ORM\InverseJoinColumn(name: 'siprefix_id', referencedColumnName: 'id')]
+    #[Groups(['default'])]
+    #[Assert\All(new Assert\Type(type: SiPrefix::class))]
     private $prefixes;
 
     /**
