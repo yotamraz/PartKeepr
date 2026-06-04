@@ -38,9 +38,9 @@ class RequestExceptionListener
     private $deletionService;
 
     public function __construct(
-        NormalizerInterface $normalizer,
-        $iriConverter,
-        DeletionService $deletionService
+        ?NormalizerInterface $normalizer = null,
+        $iriConverter = null,
+        ?DeletionService $deletionService = null
     ) {
         $this->normalizer = $normalizer;
         $this->iriConverter = $iriConverter;

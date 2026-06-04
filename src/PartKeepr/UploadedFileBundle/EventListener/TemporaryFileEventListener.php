@@ -44,7 +44,7 @@ class TemporaryFileEventListener
         ImageService $imageService,
         Reader $reader,
         PropertyAccessorInterface $propertyAccessor,
-        $iriConverter
+        $iriConverter = null
     ) {
         $this->uploadedFileService = $uploadedFileService;
         $this->imageService = $imageService;
