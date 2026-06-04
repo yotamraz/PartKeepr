@@ -159,7 +159,7 @@ class AdvancedSearchFilter
 
             foreach ($value as $iri) {
                 try {
-                    if ($item = $this->iriConverter->getItemFromIri($iri)) {
+                    if ($this->iriConverter !== null && $item = $this->iriConverter->getItemFromIri($iri)) {
                         $items[] = $this->propertyAccessor->getValue($item, 'id');
                     } else {
                         $items[] = $iri;
@@ -173,7 +173,7 @@ class AdvancedSearchFilter
         }
 
         try {
-            if ($item = $this->iriConverter->getItemFromIri($value)) {
+            if ($this->iriConverter !== null && $item = $this->iriConverter->getItemFromIri($value)) {
                 return $this->propertyAccessor->getValue($item, 'id');
             }
         } catch (\InvalidArgumentException $e) {
