@@ -8,56 +8,50 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  * Holds a system notice.
- *
- * @ORM\Entity
- * @TargetService("/api/system_notices")
- **/
+ */
+#[ORM\Entity]
+#[TargetService(uri: '/api/system_notices')]
 class SystemNotice extends BaseEntity
 {
     /**
-     * @ORM\Column(type="datetime")
-     * @Groups({"default"})
-     *
      * @var \DateTime
      */
+    #[ORM\Column(type: 'datetime')]
+    #[Groups(['default'])]
     private $date;
 
     /**
-     * @ORM\Column(type="string")
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string')]
+    #[Groups(['default'])]
     private $title;
 
     /**
      * The description of this notice.
      *
-     * @ORM\Column(type="text")
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'text')]
+    #[Groups(['default'])]
     private $description;
 
     /**
      * Defines if the system notice has been acknowledged.
      *
-     * @ORM\Column(type="boolean")
-     * @Groups({"default"})
-     *
      * @var bool
      */
+    #[ORM\Column(type: 'boolean')]
+    #[Groups(['default'])]
     private $acknowledged = false;
 
     /**
      * Specifies the type. This is required for unique notices which shouldn't pop up every time we create them.
      *
-     * @ORM\Column(type="string")
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string')]
+    #[Groups(['default'])]
     private $type;
 
     /**
