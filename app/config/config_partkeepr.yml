@@ -2,90 +2,90 @@ services:
     csv_responder_view_listener:
         class: PartKeepr\ExportBundle\EventListener\CsvResponderViewListener
         tags:
-            - { name: "kernel.event_listener", event: "kernel.view", method: "onKernelView' }
+            - { name: "kernel.event_listener", event: "kernel.view", method: "onKernelView" }
 
     xlsx_responder_view_listener:
         class: PartKeepr\ExportBundle\EventListener\XmlExcelResponderViewListener
         tags:
-            - { name: 'kernel.event_listener", event: "kernel.view", method: "onKernelView' }
+            - { name: "kernel.event_listener", event: "kernel.view", method: "onKernelView" }
 
     part_image_listener:
         class: PartKeepr\PartBundle\Listeners\ImageAttachmentListener
         arguments:
-            - '@partkeepr_image_service'
+            - "@partkeepr_image_service"
         tags:
             - { name: doctrine.event_listener, event: postLoad }
 
     partkeepr_legacy_user_provider:
         class: PartKeepr\AuthBundle\Security\User\LegacyUserProvider
         arguments:
-            - '@doctrine.orm.default_entity_manager'
+            - "@doctrine.orm.default_entity_manager"
 
     footprint.category_path_listener:
         class: PartKeepr\FootprintBundle\Listeners\CategoryPathListener
         arguments:
-            - '@service_container'
+            - "@service_container"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     storage_location.category_path_listener:
         class: PartKeepr\StorageLocationBundle\Listeners\CategoryPathListener
         arguments:
-            - '@service_container'
+            - "@service_container"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     part.category_path_listener:
         class: PartKeepr\PartBundle\Listeners\CategoryPathListener
         arguments:
-            - '@service_container'
+            - "@service_container"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     part.stock_level_listener:
         class: PartKeepr\PartBundle\Listeners\StockLevelListener
         arguments:
-            - '@service_container'
+            - "@service_container"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     footprint_category.root_category_listener:
         class: PartKeepr\CategoryBundle\EventListener\RootCategoryListener
         arguments:
-            - '@service_container"
-            - "partkeepr.footprint.category_service'
+            - "@service_container"
+            - "partkeepr.footprint.category_service"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     part_category.root_category_listener:
         class: PartKeepr\CategoryBundle\EventListener\RootCategoryListener
         arguments:
-            - '@service_container"
-            - "partkeepr.part.category_service'
+            - "@service_container"
+            - "partkeepr.part.category_service"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     storage_location_category.root_category_listener:
         class: PartKeepr\CategoryBundle\EventListener\RootCategoryListener
         arguments:
-            - '@service_container"
-            - "partkeepr.storage_location.category_service'
+            - "@service_container"
+            - "partkeepr.storage_location.category_service"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     file_removal_listener:
         class:    PartKeepr\UploadedFileBundle\EventListener\FileRemovalListener
         arguments:
-            - '@partkeepr_uploadedfile_service"
+            - "@partkeepr_uploadedfile_service"
             - "@annotation_reader"
-            - "@property_accessor'
+            - "@property_accessor"
         tags:
             - { name: doctrine.event_listener, event: onFlush }
 
     temporary_file_listener:
         class:    PartKeepr\UploadedFileBundle\EventListener\TemporaryFileEventListener
         arguments:
-            - '@partkeepr_uploadedfile_service"
+            - "@partkeepr_uploadedfile_service"
             - "@partkeepr_image_service"
             - "@annotation_reader"
             - "@property_accessor"
@@ -93,9 +93,9 @@ services:
         tags:  [ { name: "kernel.event_listener", event: "kernel.view", method: "replaceTemporaryFile", priority: 100 } ]
 
     resource.distributor:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\DistributorBundle\Entity\Distributor' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -106,9 +106,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.footprint:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\FootprintBundle\Entity\Footprint' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -130,9 +130,9 @@ services:
              -    "BatchJobExecute"                 # Route name
 
     resource.batchjob:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\BatchJobBundle\Entity\BatchJob' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -149,9 +149,9 @@ services:
 
 
     resource.batchjob_queryfield:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\BatchJobBundle\Entity\BatchJobQueryField' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -162,9 +162,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.batchjob_updatefield:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\BatchJobBundle\Entity\BatchJobUpdateField' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -189,7 +189,7 @@ services:
              -    "@resource.footprint_image"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/footprint_images/{id}/getImage"           # Path
-             -    'PartKeeprFootprintBundle:FootprintImage:getImage'         # Controller
+             -    "PartKeeprFootprintBundle:FootprintImage:getImage"         # Controller
              -    "FootprintImageGetImage"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -197,9 +197,9 @@ services:
                   "returns":     "xmls:string"
 
     resource.footprint_image:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\FootprintBundle\Entity\FootprintImage' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.footprint_image.item_operation.get", "@resource.footprint_image.item_operation.custom_get" ] ]
@@ -219,7 +219,7 @@ services:
              -    "@resource.footprint_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/footprint_attachments/{id}/getFile"           # Path
-             -    'PartKeeprFootprintBundle:FootprintAttachment:getFile'         # Controller
+             -    "PartKeeprFootprintBundle:FootprintAttachment:getFile"         # Controller
              -    "FootprintAttachmentGet"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -234,7 +234,7 @@ services:
              -    "@resource.footprint_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/footprint_attachments/{id}/getMimeTypeIcon"           # Path
-             -    'PartKeeprFootprintBundle:FootprintAttachment:getMimeTypeIcon'         # Controller
+             -    "PartKeeprFootprintBundle:FootprintAttachment:getMimeTypeIcon"         # Controller
              -    "FootprintAttachmentMimeTypeIcon"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -248,9 +248,9 @@ services:
         arguments: [ "@resource.footprint_attachment", "GET" ]
 
     resource.footprint_attachment:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\FootprintBundle\Entity\FootprintAttachment' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.footprint_attachment.item_operation.get", "@resource.footprint_attachment.item_operation.custom_get", "@resource.footprint_attachment.item_operation.custom_get_mime"  ] ]
@@ -288,7 +288,7 @@ services:
              -    [ "GET" ]                 # Methods
              -    "/footprint_categories/getExtJSRootNode"           # Path
              -    "partkeepr.category.get_root_node"         # Controller
-             -    'PartKeeprFootprintCategoryGetRootNode'
+             -    "PartKeeprFootprintCategoryGetRootNode"
 
     resource.footprint_category.item_operation.get:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -309,9 +309,9 @@ services:
         arguments: [ "@resource.footprint_category", "DELETE" ]
 
     resource.footprint_category:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\FootprintBundle\Entity\FootprintCategory' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initCollectionOperations"
                     arguments: [ [ "@resource.footprint_category.collection_operation.get", "@resource.footprint_category.collection_operation.get_root", "@resource.footprint_category.collection_operation.post" ] ]
@@ -324,9 +324,9 @@ services:
                         - { groups: [ "default", "tree" ] }
 
     resource.import_preset:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\ImportBundle\Entity\ImportPreset' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -366,9 +366,9 @@ services:
              -    "MarkGridPresetAsDefault"                 # Route name
 
     resource.grid_preset:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\FrontendBundle\Entity\GridPreset' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.grid_preset.item_operation.get", "@resource.grid_preset.item_operation.put", "@resource.grid_preset.item_operation.delete", "@resource.grid_preset.item_operation.markAsDefault" ] ]
@@ -460,9 +460,9 @@ services:
              -    "PartSetStock"                 # Route name
 
     resource.part:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\\Entity\\Part' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\Part' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.part.item_operation.get", "@resource.part.item_operation.custom_put", "@resource.part.item_operation.delete", "@resource.part.item_operation.add_stock", "@resource.part.item_operation.remove_stock", "@resource.part.item_operation.set_stock" ] ]
@@ -484,7 +484,7 @@ services:
              -    "@resource.part_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/part_attachments/{id}/getImage"           # Path
-             -    'PartKeeprPartBundle:PartAttachment:getImage'         # Controller
+             -    "PartKeeprPartBundle:PartAttachment:getImage"         # Controller
              -    "PartAttachmentGetImage"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -499,7 +499,7 @@ services:
              -    "@resource.part_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/part_attachments/{id}/getFile"           # Path
-             -    'PartKeeprPartBundle:PartAttachment:getFile'         # Controller
+             -    "PartKeeprPartBundle:PartAttachment:getFile"         # Controller
              -    "PartAttachmentGet"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -514,7 +514,7 @@ services:
              -    "@resource.part_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/part_attachments/{id}/getMimeTypeIcon"           # Path
-             -    'PartKeeprPartBundle:PartAttachment:getMimeTypeIcon'         # Controller
+             -    "PartKeeprPartBundle:PartAttachment:getMimeTypeIcon"         # Controller
              -    "PartAttachmentMimeTypeIcon"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -528,9 +528,9 @@ services:
         arguments: [ "@resource.part_attachment", "GET" ]
 
     resource.part_attachment:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\\Entity\\PartAttachment' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\PartAttachment' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.part_attachment.item_operation.get", "@resource.part_attachment.item_operation.custom_get", "@resource.part_attachment.item_operation.custom_get_mime", "@resource.part_attachment.item_operation.custom_get_image"  ] ]
@@ -551,7 +551,7 @@ services:
              -    [ "PUT" ]                 # Methods
              -    "/part_categories/{id}/move"           # Path
              -    "partkeepr.category.move"         # Controller
-             -    'PartKeeprPartCategoryMove'
+             -    "PartKeeprPartCategoryMove"
 
     resource.part_category.collection_operation.get_root:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -562,7 +562,7 @@ services:
              -    [ "GET" ]                 # Methods
              -    "/part_categories/getExtJSRootNode"           # Path
              -    "partkeepr.category.get_root_node"         # Controller
-             -    'PartKeeprPartCategoryGetRootNode'
+             -    "PartKeeprPartCategoryGetRootNode"
 
     resource.part_category.item_operation.get:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -583,9 +583,9 @@ services:
         arguments: [ "@resource.part_category", "DELETE" ]
 
     resource.part_category:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\Entity\\PartCategory' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\PartCategory' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initCollectionOperations"
                     arguments: [ [ "@resource.part_category.collection_operation.get", "@resource.part_category.collection_operation.get_root", "@resource.part_category.collection_operation.post" ] ]
@@ -598,9 +598,9 @@ services:
                         - { groups: [ "default", "tree" ] }
 
     resource.part_distributor:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\\Entity\\PartDistributor' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\PartDistributor' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initNormalizationContext"
                     arguments: [ { groups: [ "default" ] } ]
@@ -609,9 +609,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.part_manufacturer:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\\Entity\\PartManufacturer' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\PartManufacturer' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initNormalizationContext"
                     arguments: [ { groups: [ "default" ] } ]
@@ -620,9 +620,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.part_parameter:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\\Entity\\PartParameter' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\PartParameter' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initNormalizationContext"
                     arguments: [ { groups: [ "default" ] } ]
@@ -631,9 +631,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.meta_part_parameter_criteria:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\\Entity\\MetaPartParameterCriteria' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\MetaPartParameterCriteria' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initNormalizationContext"
                     arguments: [ { groups: [ "default" ] } ]
@@ -642,9 +642,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.manufacturer:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ManufacturerBundle\\Entity\\Manufacturer' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ManufacturerBundle\Entity\Manufacturer' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -662,7 +662,7 @@ services:
              -    "@resource.manufacturer_ic_logo"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/manufacturer_i_c_logos/{id}/getImage"           # Path
-             -    'PartKeeprManufacturerBundle:ManufacturerIcLogo:getImage'         # Controller
+             -    "PartKeeprManufacturerBundle:ManufacturerIcLogo:getImage"         # Controller
              -    "ManufacturerIcLogoGetImage"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -682,9 +682,9 @@ services:
         arguments: [ "@resource.manufacturer_ic_logo", "PUT" ]
 
     resource.manufacturer_ic_logo:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\ManufacturerBundle\Entity\ManufacturerICLogo' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.manufacturer_ic_logo.item_operation.get", "@resource.manufacturer_ic_logo.item_operation.put", "@resource.manufacturer_ic_logo.item_operation.custom_get"  ] ]
@@ -724,9 +724,9 @@ services:
         arguments: [ "@resource.partmeasurementunit", "PUT" ]
 
     resource.partmeasurementunit:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\PartBundle\\Entity\\PartMeasurementUnit' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\PartBundle\Entity\PartMeasurementUnit' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.partmeasurementunit.item_operation.custom_put", "@resource.partmeasurementunit.item_operation.get", "@resource.partmeasurementunit.item_operation.put"  ] ]
@@ -740,9 +740,9 @@ services:
 
 
     resource.unit:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\UnitBundle\\Entity\\Unit' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\UnitBundle\Entity\Unit' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -753,9 +753,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.siprefix:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\SiPrefixBundle\\Entity\\SiPrefix' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\SiPrefixBundle\Entity\SiPrefix' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -767,9 +767,9 @@ services:
 
 # ######################## Storage Location Categories######################################
     resource.storage_location:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\StorageLocationBundle\Entity\StorageLocation' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -780,9 +780,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.stock_entry:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\StockBundle\Entity\StockEntry' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -841,9 +841,9 @@ services:
         arguments: [ "@resource.storage_location_category", "POST" ]
 
     resource.storage_location_category:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\StorageLocationBundle\Entity\StorageLocationCategory' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initCollectionOperations"
                     arguments: [ [ "@resource.storage_location_category.collection_operation.get", "@resource.storage_location_category.collection_operation.get_root", "@resource.storage_location_category.collection_operation.post" ] ]
@@ -869,7 +869,7 @@ services:
              -    "@resource.storage_location_image"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/storage_location_images/{id}/getImage"           # Path
-             -    'PartKeeprStorageLocationBundle:StorageLocationImage:getImage'         # Controller
+             -    "PartKeeprStorageLocationBundle:StorageLocationImage:getImage"         # Controller
              -    "StorageLocationGetImage"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -877,9 +877,9 @@ services:
                   "returns":     "xmls:string"
 
     resource.storage_location_image:
-        parent:    "api.resource'
+        parent:    "api.resource"
         arguments: [ 'PartKeepr\StorageLocationBundle\Entity\StorageLocationImage' ]
-        tags:      [ { name: 'api.resource" } ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.storage_location_image.item_operation.get", "@resource.storage_location_image.item_operation.custom_get" ] ]
@@ -906,7 +906,7 @@ services:
                  -    "@resource.tempimage"               # Resource
                  -    [ "POST" ]                 # Methods
                  -    "/temp_images/upload"           # Path
-                 -    'PartKeeprImageBundle:TemporaryImage:upload'         # Controller
+                 -    "PartKeeprImageBundle:TemporaryImage:upload"         # Controller
                  -    "TemporaryImageUpload"                 # Route name
                  -    # Context (will be present in Hydra documentation)
                       "@type":       "hydra:Operation"
@@ -921,7 +921,7 @@ services:
                  -    "@resource.tempimage"               # Resource
                  -    [ "POST" ]                 # Methods
                  -    "/temp_images/webcamUpload"           # Path
-                 -    'PartKeeprImageBundle:TemporaryImage:webcamUpload'         # Controller
+                 -    "PartKeeprImageBundle:TemporaryImage:webcamUpload"         # Controller
                  -    "TemporaryImageUploadWebcam"                 # Route name
                  -    # Context (will be present in Hydra documentation)
                       "@type":       "hydra:Operation"
@@ -936,7 +936,7 @@ services:
              -    "@resource.tempimage"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/temp_images/{id}/getImage"           # Path
-             -    'PartKeeprImageBundle:TemporaryImage:getImage'         # Controller
+             -    "PartKeeprImageBundle:TemporaryImage:getImage"         # Controller
              -    "TemporaryImageGet"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -944,9 +944,9 @@ services:
                   "returns":     "xmls:string"
 
     resource.tempimage:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ImageBundle\\Entity\\TempImage' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ImageBundle\Entity\TempImage' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initCollectionOperations"
                     arguments: [ [ "@resource.tempimage.collection_operation.custom_post", "@resource.tempimage.collection_operation.custom_post_webcam" ] ]
@@ -961,7 +961,7 @@ services:
              -    "@resource.tempfile"               # Resource
              -    [ "POST" ]                 # Methods
              -    "/temp_uploaded_files/upload"           # Path
-             -    'PartKeeprUploadedFileBundle:TemporaryFile:upload'         # Controller
+             -    "PartKeeprUploadedFileBundle:TemporaryFile:upload"         # Controller
              -    "TemporaryFileUpload"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -976,7 +976,7 @@ services:
                  -    "@resource.tempfile"               # Resource
                  -    [ "POST" ]                 # Methods
                  -    "/temp_uploaded_files/webcamUpload"           # Path
-                 -    'PartKeeprUploadedFileBundle:TemporaryFile:webcamUpload'         # Controller
+                 -    "PartKeeprUploadedFileBundle:TemporaryFile:webcamUpload"         # Controller
                  -    "TemporaryFileUploadWebcam"                 # Route name
                  -    # Context (will be present in Hydra documentation)
                       "@type":       "hydra:Operation"
@@ -997,7 +997,7 @@ services:
              -    "@resource.tempfile"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/temp_uploaded_files/{id}/getFile"           # Path
-             -    'PartKeeprUploadedFileBundle:TemporaryFile:getFile'         # Controller
+             -    "PartKeeprUploadedFileBundle:TemporaryFile:getFile"         # Controller
              -    "TemporaryFileGet"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -1012,7 +1012,7 @@ services:
              -    "@resource.tempfile"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/temp_uploaded_files/{id}/getMimeTypeIcon"           # Path
-             -    'PartKeeprUploadedFileBundle:TemporaryFile:getMimeTypeIcon'         # Controller
+             -    "PartKeeprUploadedFileBundle:TemporaryFile:getMimeTypeIcon"         # Controller
              -    "TemporaryFileGetMimeTypeIcon"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -1020,9 +1020,9 @@ services:
                   "returns":     "xmls:string"
 
     resource.tempfile:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\UploadedFileBundle\\Entity\\TempUploadedFile' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\UploadedFileBundle\Entity\TempUploadedFile' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initCollectionOperations"
                     arguments: [ [ "@resource.tempfile.collection_operation.custom_post" ] ]
@@ -1071,9 +1071,9 @@ services:
                 - "TipMarkAllUnrad"
 
     resource.tip_of_the_day:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\TipOfTheDayBundle\\Entity\\TipOfTheDay' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\TipOfTheDayBundle\Entity\TipOfTheDay' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1099,9 +1099,9 @@ services:
               - "TipHistoriesGet"
 
     resource.tip_of_the_day_history:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\TipOfTheDayBundle\\Entity\\TipOfTheDayHistory' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\TipOfTheDayBundle\Entity\TipOfTheDayHistory' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1122,7 +1122,7 @@ services:
              -    [ "GET" ]                 # Methods
              -    "/user_preferences"           # Path
              -    "partkeepr.user_preference.get_preferences"         # Controller
-             -    'PartKeeprUserPreferenceGet'
+             -    "PartKeeprUserPreferenceGet"
 
     resource.user.item_operation.set_preference:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1133,7 +1133,7 @@ services:
              -    [ "POST", "PUT" ]                 # Methods
              -    "/user_preferences"           # Path
              -    "partkeepr.user_preference.set_preference"         # Controller
-             -    'PartKeeprUserPreferenceSet'
+             -    "PartKeeprUserPreferenceSet"
 
     resource.user.item_operation.delete_preference:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1144,7 +1144,7 @@ services:
              -    [ "DELETE" ]                 # Methods
              -    "/user_preferences"           # Path
              -    "partkeepr.user_preference.delete_preference"         # Controller
-             -    'PartKeeprUserPreferenceDelete'
+             -    "PartKeeprUserPreferenceDelete"
 
     resource.user.item_operation.login:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1155,7 +1155,7 @@ services:
              -    [ "POST" ]                 # Methods
              -    "/users/login"           # Path
              -    "partkeepr.auth.login"         # Controller
-             -    'PartKeeprAuthLogin'
+             -    "PartKeeprAuthLogin"
 
     resource.user.item_operation.change_password:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1166,7 +1166,7 @@ services:
              -    [ "PUT" ]                 # Methods
              -    "/users/{id}/changePassword"           # Path
              -    "partkeepr.auth.change_password"         # Controller
-             -    'PartKeeprAuthChangePassword'
+             -    "PartKeeprAuthChangePassword"
 
     resource.user.collection_operation.get_providers:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1177,7 +1177,7 @@ services:
              -    [ "GET" ]                 # Methods
              -    "/users/get_user_providers"           # Path
              -    "partkeepr.auth.get_providers"         # Controller
-             -    'PartKeeprAuthGetProviders'
+             -    "PartKeeprAuthGetProviders"
 
     resource.user.item_operation.get:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1194,7 +1194,7 @@ services:
              -    [ "PUT" ]                 # Methods
              -    "/users/{id}"           # Path
              -    "partkeepr.user.put"         # Controller
-             -    'PartKeeprUserPut'
+             -    "PartKeeprUserPut"
 
     resource.user.collection_operation.post_custom:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1205,7 +1205,7 @@ services:
              -    [ "POST" ]                 # Methods
              -    "/users"           # Path
              -    "partkeepr.user.post"         # Controller
-             -    'PartKeeprUserPost'
+             -    "PartKeeprUserPost"
 
     resource.user.item_operation.delete_custom:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1216,12 +1216,12 @@ services:
             -    [ "DELETE" ]
             -    "/users/{id}"           # Path
             -    "partkeepr.user.delete"         # Controller
-            -    'PartKeeprUserDelete'
+            -    "PartKeeprUserDelete"
 
     resource.user_provider:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\AuthBundle\\Entity\\UserProvider' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\AuthBundle\Entity\UserProvider' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1232,9 +1232,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.user:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\AuthBundle\\Entity\\User' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\AuthBundle\Entity\User' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1249,9 +1249,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.fos_user:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\AuthBundle\\Entity\\FOSUser' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\AuthBundle\Entity\FOSUser' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1262,9 +1262,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.project:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\Project' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\Project' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1275,9 +1275,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.project_part:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\ProjectPart' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\ProjectPart' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1301,7 +1301,7 @@ services:
              -    "@resource.project_report"               # Resource
              -    [ "POST" ]                 # Methods
              -    "/reports"           # Path
-             -    'PartKeeprProjectBundle:ProjectReport:createReport'         # Controller
+             -    "PartKeeprProjectBundle:ProjectReport:createReport"         # Controller
              -    "ProjectReportPost"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -1316,7 +1316,7 @@ services:
              -    "@resource.project_report"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/reports/{id}"           # Path
-             -    'PartKeeprProjectBundle:ProjectReport:getReport'         # Controller
+             -    "PartKeeprProjectBundle:ProjectReport:getReport"         # Controller
              -    "ProjectReportGet"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -1336,9 +1336,9 @@ services:
             arguments: [ "@resource.project_report", "DELETE" ]
 
     resource.project_report:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\Report' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\Report' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initItemOperations"
                     arguments: [ [ "@resource.project_report.item_operation.custom_get", "@resource.project_report.item_operation.put", "@resource.project_report.item_operation.delete" ] ]
@@ -1353,9 +1353,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.project_report_project:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\ReportProject' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\ReportProject' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1366,9 +1366,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.project_report_part:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\ReportPart' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\ReportPart' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1386,7 +1386,7 @@ services:
              -    "@resource.project_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/project_attachments/{id}/getImage"           # Path
-             -    'PartKeeprProjectBundle:ProjectAttachment:getImage'         # Controller
+             -    "PartKeeprProjectBundle:ProjectAttachment:getImage"         # Controller
              -    "ProjectAttachmentGetImage"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -1401,7 +1401,7 @@ services:
              -    "@resource.project_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/project_attachments/{id}/getFile"           # Path
-             -    'PartKeeprProjectBundle:ProjectAttachment:getFile'         # Controller
+             -    "PartKeeprProjectBundle:ProjectAttachment:getFile"         # Controller
              -    "ProjectAttachmentGet"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -1416,7 +1416,7 @@ services:
              -    "@resource.project_attachment"               # Resource
              -    [ "GET" ]                 # Methods
              -    "/project_attachments/{id}/getMimeTypeIcon"           # Path
-             -    'PartKeeprProjectBundle:ProjectAttachment:getMimeTypeIcon'         # Controller
+             -    "PartKeeprProjectBundle:ProjectAttachment:getMimeTypeIcon"         # Controller
              -    "ProjectAttachmentMimeTypeIcon"                 # Route name
              -    # Context (will be present in Hydra documentation)
                   "@type":       "hydra:Operation"
@@ -1430,9 +1430,9 @@ services:
         arguments: [ "@resource.project_attachment", "GET" ]
 
     resource.project_attachment:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\ProjectAttachment' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\ProjectAttachment' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.project_attachment.item_operation.get", "@resource.project_attachment.item_operation.custom_get", "@resource.project_attachment.item_operation.custom_get_mime", "@resource.project_attachment.item_operation.custom_get_image"  ] ]
@@ -1445,9 +1445,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.project_run:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\ProjectRun' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\ProjectRun' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1458,9 +1458,9 @@ services:
                         - { groups: [ "default" ] }
 
     resource.project_run_part:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\ProjectBundle\\Entity\\ProjectRunPart' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\ProjectBundle\Entity\ProjectRunPart' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initFilters"
                     arguments: [ [ "@doctrine_reflection_service.search_filter" ] ]
@@ -1488,9 +1488,9 @@ services:
              -    "SystemNoticeAcknowledge"                 # Route name
 
     resource.system_notice:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\CoreBundle\\Entity\\SystemNotice' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\CoreBundle\Entity\SystemNotice' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:     "initItemOperations"
                     arguments: [ [ "@resource.system_notice.item_operation.get", "@resource.system_notice.item_operation.acknowledge" ] ]
@@ -1511,7 +1511,7 @@ services:
              -    [ "GET" ]                 # Methods
              -    "/system_preferences"           # Path
              -    "partkeepr.system_preference.get_preferences"         # Controller
-             -    'PartKeeprSystemPreferenceGet'
+             -    "PartKeeprSystemPreferenceGet"
 
     resource.system_preference.item_operation.set_preference:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1522,7 +1522,7 @@ services:
              -    [ "POST", "PUT" ]                 # Methods
              -    "/system_preferences"           # Path
              -    "partkeepr.system_preference.set_preference"         # Controller
-             -    'PartKeeprSystemPreferenceSet'
+             -    "PartKeeprSystemPreferenceSet"
 
     resource.system_preference.item_operation.delete_preference:
         class:     'Dunglas\ApiBundle\Api\Operation\Operation'
@@ -1533,12 +1533,12 @@ services:
              -    [ "DELETE" ]                 # Methods
              -    "/system_preferences"           # Path
              -    "partkeepr.system_preference.delete_preference"         # Controller
-             -    'PartKeeprSystemPreferenceDelete'
+             -    "PartKeeprSystemPreferenceDelete"
 
     resource.system_preference:
-        parent:    "api.resource'
-        arguments: [ 'PartKeepr\SystemPreferenceBundle\\Entity\\SystemPreference' ]
-        tags:      [ { name: 'api.resource" } ]
+        parent:    "api.resource"
+        arguments: [ 'PartKeepr\SystemPreferenceBundle\Entity\SystemPreference' ]
+        tags:      [ { name: "api.resource" } ]
         calls:
             -       method:    "initNormalizationContext"
                     arguments: [ { groups: [ "default" ] } ]
