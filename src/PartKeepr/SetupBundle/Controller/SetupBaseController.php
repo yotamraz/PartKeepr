@@ -2,11 +2,11 @@
 
 namespace PartKeepr\SetupBundle\Controller;
 
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
-class SetupBaseController extends Controller
+class SetupBaseController extends AbstractController
 {
     /**
      * Handles the given request by setting up a setup_test environment.

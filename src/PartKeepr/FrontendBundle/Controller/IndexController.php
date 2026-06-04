@@ -5,10 +5,10 @@ namespace PartKeepr\FrontendBundle\Controller;
 use Doctrine\Common\Version as DoctrineCommonVersion;
 use Doctrine\DBAL\Version as DBALVersion;
 use Doctrine\ORM\Version as ORMVersion;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Annotation\Route;
 
-class IndexController extends Controller
+class IndexController extends AbstractController
 {
     /**
      * This is basically a copy of the PartKeepr's legacy index.php.

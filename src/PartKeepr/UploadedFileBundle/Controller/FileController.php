@@ -5,10 +5,10 @@ namespace PartKeepr\UploadedFileBundle\Controller;
 use Doctrine\ORM\EntityManager;
 use Gaufrette\Exception\FileNotFound;
 use PartKeepr\UploadedFileBundle\Entity\UploadedFile;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
-abstract class FileController extends Controller
+abstract class FileController extends AbstractController
 {
     /**
      * Returns the mimetype icon for an uploaded file.
