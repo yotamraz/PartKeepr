@@ -2,11 +2,11 @@
 
 namespace PartKeepr\CronLoggerBundle\Controller;
 
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Component\HttpFoundation\Response;
 
-class CronRunnerController extends FOSRestController
+class CronRunnerController extends AbstractFOSRestController
 {
     /**
      * @Route("/api/cron/run")

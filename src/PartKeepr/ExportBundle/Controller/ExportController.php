@@ -5,12 +5,12 @@ namespace PartKeepr\ExportBundle\Controller;
 use Exporter\Writer\CsvWriter;
 use Exporter\Writer\XmlExcelWriter;
 use FOS\RestBundle\Controller\Annotations\View;
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration as Routing;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class ExportController extends FOSRestController
+class ExportController extends AbstractFOSRestController
 {
     /**
      * Exports the given data to a given format.

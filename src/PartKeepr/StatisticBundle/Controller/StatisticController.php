@@ -4,11 +4,11 @@ namespace PartKeepr\StatisticBundle\Controller;
 
 use FOS\RestBundle\Controller\Annotations\QueryParam;
 use FOS\RestBundle\Controller\Annotations\View;
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
 use FOS\RestBundle\Request\ParamFetcher;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration as Routing;
 
-class StatisticController extends FOSRestController
+class StatisticController extends AbstractFOSRestController
 {
     /**
      * Returns the current system statistics.

@@ -4,12 +4,12 @@ namespace PartKeepr\ProjectBundle\Controller;
 
 use Dunglas\ApiBundle\Action\ActionUtilTrait;
 use Dunglas\ApiBundle\Api\ResourceInterface;
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
 use PartKeepr\ProjectBundle\Entity\ProjectPart;
 use PartKeepr\ProjectBundle\Entity\Report;
 use Symfony\Component\HttpFoundation\Request;
 
-class ProjectReportController extends FOSRestController
+class ProjectReportController extends AbstractFOSRestController
 {
     use ActionUtilTrait;
 

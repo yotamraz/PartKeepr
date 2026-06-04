@@ -3,11 +3,11 @@
 namespace PartKeepr\CoreBundle\Controller;
 
 use FOS\RestBundle\Controller\Annotations\View;
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration as Routing;
 use Symfony\Component\Intl\Intl;
 
-class DefaultController extends FOSRestController
+class DefaultController extends AbstractFOSRestController
 {
     /**
      * Returns system status.

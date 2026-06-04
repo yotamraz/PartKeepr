@@ -4,7 +4,7 @@ namespace PartKeepr\PartBundle\Controller;
 
 use Dunglas\ApiBundle\Api\IriConverter;
 use FOS\RestBundle\Controller\Annotations\View;
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
 use PartKeepr\PartBundle\Entity\Part;
 use PartKeepr\ProjectBundle\Entity\Project;
 use PartKeepr\ProjectBundle\Entity\ProjectRun;
@@ -13,7 +13,7 @@ use PartKeepr\StockBundle\Entity\StockEntry;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration as Routing;
 use Symfony\Component\HttpFoundation\Request;
 
-class PartController extends FOSRestController
+class PartController extends AbstractFOSRestController
 {
     /**
      * @Routing\Route("/api/parts/massRemoveStock", defaults={"method" = "get","_format" = "json"})

@@ -3,11 +3,11 @@
 namespace PartKeepr\OctoPartBundle\Controller;
 
 use FOS\RestBundle\Controller\Annotations\View;
-use FOS\RestBundle\Controller\FOSRestController;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration as Routing;
 use Symfony\Component\HttpFoundation\Request;
 
-class DefaultController extends FOSRestController
+class DefaultController extends AbstractFOSRestController
 {
     /**
      * @Routing\Route("/api/octopart/get/{id}", defaults={"method" = "GET","_format" = "json"})
