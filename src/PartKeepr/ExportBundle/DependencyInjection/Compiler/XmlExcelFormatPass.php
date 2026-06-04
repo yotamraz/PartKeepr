@@ -9,8 +9,10 @@ class XmlExcelFormatPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container)
     {
-        $container->getDefinition('api.format_negotiator')->addMethodCall('registerFormat', [
-            'xlsx', ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'], true,
-        ]);
+        if ($container->hasDefinition('api.format_negotiator')) {
+            $container->getDefinition('api.format_negotiator')->addMethodCall('registerFormat', [
+                'xlsx', ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'], true,
+            ]);
+        }
     }
 }

@@ -9,8 +9,10 @@ class CsvFormatPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container)
     {
-        $container->getDefinition('api.format_negotiator')->addMethodCall('registerFormat', [
-            'csv', ['text/comma-separated-values'], true,
-        ]);
+        if ($container->hasDefinition('api.format_negotiator')) {
+            $container->getDefinition('api.format_negotiator')->addMethodCall('registerFormat', [
+                'csv', ['text/comma-separated-values'], true,
+            ]);
+        }
     }
 }
