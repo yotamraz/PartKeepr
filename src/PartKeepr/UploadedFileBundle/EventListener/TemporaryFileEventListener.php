@@ -124,8 +124,10 @@ class TemporaryFileEventListener
                             /**
                              * @var UploadedFile
                              */
-                            $tempImage = $this->iriConverter->getItemFromIri($item->getReplacement());
-                            $this->replaceFile($item, $tempImage);
+                            if ($this->iriConverter !== null) {
+                                $tempImage = $this->iriConverter->getItemFromIri($item->getReplacement());
+                                $this->replaceFile($item, $tempImage);
+                            }
                         }
                     }
                 }
