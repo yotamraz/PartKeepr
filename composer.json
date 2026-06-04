@@ -54,7 +54,7 @@
     "partkeepr/extjs6": "dev-master",
     "fortawesome/font-awesome": "4.*",
     "doctrine/doctrine-fixtures-bundle": "^3.4",
-    "dunglas/api-bundle": "dev-master#b30de689f94410c7dc0e449f2ecc15cfa8e70f54",
+    "dunglas/api-bundle": "dev-main",
     "brainbits/fugue-icons-bundle": "^3.5",
     "imagine/imagine": "^0.6.2",
     "ramsey/uuid": "^3.1.0",
@@ -73,7 +73,7 @@
     "phpseclib/phpseclib": "~2.0",
     "snc/redis-bundle": "^1.1",
     "predis/predis": "^1.0",
-    "guzzlehttp/guzzle": "6.2.2"
+    "guzzlehttp/guzzle": "^7.0"
   },
   "require-dev": {
     "phpunit/phpunit": "^10.0",
@@ -86,7 +86,8 @@
       "": "src/"
     }
   },
-  "minimum-stability": "stable",
+  "minimum-stability": "dev",
+  "prefer-stable": true,
   "scripts": {
     "post-install-cmd": [],
     "post-update-cmd": []
@@ -99,6 +100,17 @@
         "partkeepr/extjs6",
         "atelierspierrot/famfamfam-silk-sprite"
       ]
+    }
+  },
+  "config": {
+    "preferred-install": "dist",
+    "allow-plugins": {
+      "reputation-vip/composer-assets-installer": true
+    },
+    "policy": {
+      "advisories": {
+        "block": false
+      }
     }
   }
 }
