@@ -24,10 +24,6 @@ trait ActionUtilTrait
         $resourceType = $request->attributes->get('_resource_type');
         $format = $request->attributes->get('_api_format', 'jsonld');
 
-        if (null === $resourceType) {
-            throw new \RuntimeException('The request does not have a _resource_type attribute. Dunglas API Bundle has been removed.');
-        }
-
         return [$resourceType, $format];
     }
 
