@@ -45,10 +45,11 @@ doctrine:
             type: attribute
 
 doctrine_migrations:
-    dir_name: '%kernel.project_dir%/src/PartKeepr/CoreBundle/DoctrineMigrations'
-    namespace: PartKeepr\CoreBundle\DoctrineMigrations
-    table_name: SchemaVersions
-    name: Application Migrations
+    migrations_paths:
+        'PartKeepr\CoreBundle\DoctrineMigrations': '%kernel.project_dir%/src/PartKeepr/CoreBundle/DoctrineMigrations'
+    storage:
+        table_storage:
+            table_name: SchemaVersions
 
 stof_doctrine_extensions:
     default_locale: en_US
