@@ -9,51 +9,47 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  * Stores the grid presets.
- *
- * @ORM\Table(uniqueConstraints={@ORM\UniqueConstraint(name="name_grid_unique", columns={"grid", "name"})})
- * @ORM\Entity()
- * @TargetService(uri="/api/grid_presets")
  */
+#[ORM\Table]
+#[ORM\UniqueConstraint(name: 'name_grid_unique', columns: ['grid', 'name'])]
+#[ORM\Entity]
+#[TargetService(uri: '/api/grid_presets')]
 class GridPreset extends BaseEntity
 {
     /**
      * Holds the grid.
      *
-     * @ORM\Column(length=255)
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(length: 255)]
+    #[Groups(['default'])]
     private $grid;
 
     /**
      * Holds the grid preset name.
      *
-     * @ORM\Column(length=255)
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(length: 255)]
+    #[Groups(['default'])]
     private $name;
 
     /**
      * Defines the preset configuration.
      *
-     * @ORM\Column(type="text")
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'text')]
+    #[Groups(['default'])]
     private $configuration;
 
     /**
      * Defines if the selected grid preset is the default.
      *
-     * @ORM\Column(type="boolean")
-     * @Groups({"default"})
-     *
      * @var bool
      */
+    #[ORM\Column(type: 'boolean')]
+    #[Groups(['default'])]
     private $gridDefault = false;
 
     /**

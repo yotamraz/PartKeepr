@@ -12,28 +12,25 @@ use Symfony\Component\Serializer\Annotation\Groups;
  * Represents a tip of the day history entry.
  *
  * This entity stores each tip of the day the user has already seen.
- *
- * @ORM\Entity
- * @TargetService(uri="/api/tip_of_the_day_histories")
- **/
+ */
+#[ORM\Entity]
+#[TargetService(uri: '/api/tip_of_the_day_histories')]
 class TipOfTheDayHistory extends BaseEntity
 {
     /**
-     * @ORM\Column(type="string")
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string')]
+    #[Groups(['default'])]
     private $name;
 
     /**
      * Defines the user.
      *
-     * @ORM\ManyToOne(targetEntity="PartKeepr\AuthBundle\Entity\User")
-     * @Groups({"default"})
-     *
      * @var \PartKeepr\AuthBundle\Entity\User
      */
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    #[Groups(['default'])]
     private $user;
 
     /**

@@ -15,18 +15,16 @@ use Symfony\Component\Serializer\Annotation\Groups;
  * times a day and not each time an user logs in.
  *
  * Note: If you wish to link against a tip of the day, do it by name and not by id!
- *
- * @ORM\Entity
- * @TargetService(uri="/api/tip_of_the_days")
- **/
+ */
+#[ORM\Entity]
+#[TargetService(uri: '/api/tip_of_the_days')]
 class TipOfTheDay extends BaseEntity
 {
     /**
-     * @ORM\Column(type="string")
-     * @Groups({"default"})
-     *
      * @var string
      */
+    #[ORM\Column(type: 'string')]
+    #[Groups(['default'])]
     private $name;
 
     /**
