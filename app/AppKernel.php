@@ -107,7 +107,7 @@ class AppKernel extends Kernel
             $environment = $this->environment;
         }
 
-        return $this->rootDir.'/cache/'.$environment;
+        return $this->getProjectDir().'/app/cache/'.$environment;
     }
 
     /**
