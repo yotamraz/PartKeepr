@@ -3,16 +3,25 @@
 namespace PartKeepr\CoreBundle\Command;
 
 use Doctrine\ORM\EntityManager;
-use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
-class FixTreeCommand extends ContainerAwareCommand
+class FixTreeCommand extends Command
 {
+    private ContainerInterface $container;
+
     /**
      * @var EntityManager
      */
     private $entityManager;
+
+    public function __construct(ContainerInterface $container)
+    {
+        $this->container = $container;
+        parent::__construct();
+    }
 
     public function configure()
     {
@@ -21,12 +30,14 @@ class FixTreeCommand extends ContainerAwareCommand
         $this->setDescription('Fixes the category trees');
     }
 
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
-        $this->entityManager = $this->getContainer()->get("doctrine.orm.default_entity_manager");
+        $this->entityManager = $this->container->get("doctrine.orm.default_entity_manager");
         $this->fixTree('PartCategory');
         $this->fixTree('FootprintCategory');
         $this->fixTree('StorageLocationCategory');
+
+        return Command::SUCCESS;
     }
 
     /**

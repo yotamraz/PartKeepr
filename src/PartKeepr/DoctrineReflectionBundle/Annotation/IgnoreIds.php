@@ -2,12 +2,9 @@
 
 namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
-use Doctrine\ORM\Mapping\Annotation;
+use Attribute;
 
-/**
- * @Annotation
- * @Target("CLASS")
- */
-final class IgnoreIds implements Annotation
+#[Attribute(Attribute::TARGET_CLASS)]
+final class IgnoreIds
 {
 }

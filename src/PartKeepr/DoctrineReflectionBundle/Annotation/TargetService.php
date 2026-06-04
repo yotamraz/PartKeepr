@@ -2,16 +2,15 @@
 
 namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
-use Doctrine\ORM\Mapping\Annotation;
+use Attribute;
 
-/**
- * @Annotation
- * @Target("CLASS")
- */
-final class TargetService implements Annotation
+#[Attribute(Attribute::TARGET_CLASS)]
+final class TargetService
 {
-    /**
-     * @var string
-     */
-    public $uri;
+    public string $uri;
+
+    public function __construct(string $uri = '')
+    {
+        $this->uri = $uri;
+    }
 }

@@ -2,14 +2,12 @@
 
 namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
-use Doctrine\ORM\Mapping\Annotation;
+use Attribute;
 
 /**
  * Tells the system to pass the association by reference and not by value.
- *
- * @Annotation
- * @Target("PROPERTY")
  */
-final class ByReference implements Annotation
+#[Attribute(Attribute::TARGET_PROPERTY)]
+final class ByReference
 {
 }

@@ -2,13 +2,22 @@
 
 namespace PartKeepr\AuthBundle\Command;
 
-use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
-class ProtectUserCommand extends ContainerAwareCommand
+class ProtectUserCommand extends Command
 {
+    private ContainerInterface $container;
+
+    public function __construct(ContainerInterface $container)
+    {
+        $this->container = $container;
+        parent::__construct();
+    }
+
     public function configure()
     {
         parent::configure();
@@ -17,11 +26,11 @@ class ProtectUserCommand extends ContainerAwareCommand
         $this->addArgument('username', InputArgument::REQUIRED, 'The username to protect against changes');
     }
 
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
-        $userService = $this->getContainer()->get('partkeepr.userservice');
+        $userService = $this->container->get('partkeepr.userservice');
 
-        $fosUser = $this->getContainer()->get('fos_user.user_manager')->findUserByUsername(
+        $fosUser = $this->container->get('fos_user.user_manager')->findUserByUsername(
             $input->getArgument('username')
         );
 
@@ -32,5 +41,7 @@ class ProtectUserCommand extends ContainerAwareCommand
             $userService->protect($user);
             $output->writeln(sprintf('User %s protected against changes', $input->getArgument('username')));
         }
+
+        return Command::SUCCESS;
     }
 }

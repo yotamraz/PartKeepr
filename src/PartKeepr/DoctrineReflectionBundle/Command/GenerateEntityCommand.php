@@ -2,12 +2,21 @@
 
 namespace PartKeepr\DoctrineReflectionBundle\Command;
 
-use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
-class GenerateEntityCommand extends ContainerAwareCommand
+class GenerateEntityCommand extends Command
 {
+    private ContainerInterface $container;
+
+    public function __construct(ContainerInterface $container)
+    {
+        $this->container = $container;
+        parent::__construct();
+    }
+
     public function configure()
     {
         parent::configure();
@@ -15,10 +24,12 @@ class GenerateEntityCommand extends ContainerAwareCommand
         $this->setDescription('Generates Sencha ExtJS models');
     }
 
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
-        $reflectionService = $this->getContainer()->get('doctrine_reflection_service');
-        $cacheDir = $this->getContainer()->get('kernel')->getRootDir().'/../web/bundles/doctrinereflection/';
+        $reflectionService = $this->container->get('doctrine_reflection_service');
+        $cacheDir = $this->container->get('kernel')->getRootDir().'/../web/bundles/doctrinereflection/';
         $reflectionService->createCache($cacheDir);
+
+        return Command::SUCCESS;
     }
 }

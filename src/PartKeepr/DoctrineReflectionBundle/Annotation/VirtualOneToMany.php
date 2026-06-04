@@ -2,19 +2,19 @@
 
 namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
-use Doctrine\ORM\Mapping\Annotation;
+use Attribute;
 
 /**
  * Defines a virtual one to many association, that is, an association which
  * is not persisted into the database.
- *
- * @Annotation
- * @Target("PROPERTY")
  */
-final class VirtualOneToMany implements Annotation
+#[Attribute(Attribute::TARGET_PROPERTY)]
+final class VirtualOneToMany
 {
-    /**
-     * @var string
-     */
-    public $target;
+    public string $target;
+
+    public function __construct(string $target = '')
+    {
+        $this->target = $target;
+    }
 }

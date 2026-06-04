@@ -4,12 +4,21 @@ namespace PartKeepr\CoreBundle\Command;
 
 use Gedmo\Tree\Entity\Repository\NestedTreeRepository;
 use PartKeepr\CategoryBundle\Entity\CategoryPathInterface;
-use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
-class UpdateCategoryPathCommand extends ContainerAwareCommand
+class UpdateCategoryPathCommand extends Command
 {
+    private ContainerInterface $container;
+
+    public function __construct(ContainerInterface $container)
+    {
+        $this->container = $container;
+        parent::__construct();
+    }
+
     public function configure()
     {
         parent::configure();
@@ -17,7 +26,7 @@ class UpdateCategoryPathCommand extends ContainerAwareCommand
         $this->setDescription('Updates the category paths for all category trees');
     }
 
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $entities = [
             'PartKeepr\FootprintBundle\Entity\FootprintCategory',
@@ -28,18 +37,20 @@ class UpdateCategoryPathCommand extends ContainerAwareCommand
         foreach ($entities as $entity) {
             $this->regenerateCategoryPaths($entity);
         }
+
+        return Command::SUCCESS;
     }
 
     public function regenerateCategoryPaths($entity)
     {
-        $repository = $this->getContainer()->get('doctrine.orm.default_entity_manager')->getRepository($entity);
+        $repository = $this->container->get('doctrine.orm.default_entity_manager')->getRepository($entity);
 
         /*
          * @var $repository NestedTreeRepository
          */
         $rootNodes = $repository->getRootNodes();
 
-        $pathSeparator = $this->getContainer()->getParameter('partkeepr.category.path_separator');
+        $pathSeparator = $this->container->getParameter('partkeepr.category.path_separator');
 
         foreach ($rootNodes as $rootNode) {
             /*
@@ -48,12 +59,12 @@ class UpdateCategoryPathCommand extends ContainerAwareCommand
             $rootNode->setCategoryPath(uniqid());
         }
 
-        $this->getContainer()->get('doctrine.orm.default_entity_manager')->flush();
+        $this->container->get('doctrine.orm.default_entity_manager')->flush();
 
         foreach ($rootNodes as $rootNode) {
             $rootNode->setCategoryPath($rootNode->generateCategoryPath($pathSeparator));
         }
 
-        $this->getContainer()->get('doctrine.orm.default_entity_manager')->flush();
+        $this->container->get('doctrine.orm.default_entity_manager')->flush();
     }
 }

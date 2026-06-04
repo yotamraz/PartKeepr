@@ -2,16 +2,15 @@
 
 namespace PartKeepr\DoctrineReflectionBundle\Annotation;
 
-use Doctrine\ORM\Mapping\Annotation;
+use Attribute;
 
-/**
- * @Annotation
- * @Target("PROPERTY")
- */
-final class VirtualField implements Annotation
+#[Attribute(Attribute::TARGET_PROPERTY)]
+final class VirtualField
 {
-    /**
-     * @var string
-     */
-    public $type;
+    public string $type;
+
+    public function __construct(string $type = '')
+    {
+        $this->type = $type;
+    }
 }
