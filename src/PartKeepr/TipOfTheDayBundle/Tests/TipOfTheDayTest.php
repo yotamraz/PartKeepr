@@ -3,7 +3,6 @@
 namespace PartKeepr\TipOfTheDayBundle\Tests;
 
 use Doctrine\Common\DataFixtures\ProxyReferenceRepository;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\CoreBundle\Tests\WebTestCase;
 
 class TipOfTheDayTest extends WebTestCase
@@ -29,9 +28,6 @@ class TipOfTheDayTest extends WebTestCase
 
         $tip = $this->fixtures->getReference('tipoftheday');
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $iri = $iriConverter->getIriFromItem($tip);

@@ -2,9 +2,7 @@
 
 namespace PartKeepr\SystemPreferenceBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Exception\RuntimeException;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
 use PartKeepr\SystemPreferenceBundle\Service\SystemPreferenceService;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -41,7 +39,7 @@ class GetPreferencesAction
      *
      * @param Request $request
      *
-     * @throws RuntimeException|RootNodeNotFoundException
+     * @throws \RuntimeException|RootNodeNotFoundException
      *
      * @return JsonResponse
      */
@@ -49,14 +47,8 @@ class GetPreferencesAction
     {
         $preferences = $this->systemPreferenceService->getPreferences();
 
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType) = $this->extractAttributes($request);
 
-        /*
-         * @var ResourceInterface $resourceType
-         */
         $serializedData = $this->serializer->normalize(
             $preferences,
             'json',

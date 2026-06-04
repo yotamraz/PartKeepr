@@ -4,7 +4,6 @@ namespace PartKeepr\ImportBundle\Configuration;
 
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManager;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\DoctrineReflectionBundle\Filter\AdvancedSearchFilter;
 use PartKeepr\DoctrineReflectionBundle\Services\ReflectionService;
 
@@ -26,7 +25,7 @@ class BaseConfiguration
         ReflectionService $reflectionService,
         EntityManager $em,
         AdvancedSearchFilter $advancedSearchFilter,
-        IriConverter $iriConverter
+        $iriConverter
     ) {
         $this->classMetadata = $classMetadata;
         $this->baseEntity = $baseEntity;

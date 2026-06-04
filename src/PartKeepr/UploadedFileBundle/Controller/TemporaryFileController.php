@@ -2,8 +2,7 @@
 
 namespace PartKeepr\UploadedFileBundle\Controller;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use FOS\RestBundle\Controller\Annotations\RequestParam;
 use FOS\RestBundle\Controller\Annotations\View;
 use Nelmio\ApiDocBundle\Annotation\ApiDoc;
@@ -82,9 +81,6 @@ class TemporaryFileController extends FileController
         $this->getDoctrine()->getManager()->persist($uploadedFile);
         $this->getDoctrine()->getManager()->flush();
 
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType) = $this->extractAttributes($request);
 
         $serializedData = $this->get('serializer')->normalize(

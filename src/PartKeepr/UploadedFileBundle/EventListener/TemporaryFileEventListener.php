@@ -3,7 +3,6 @@
 namespace PartKeepr\UploadedFileBundle\EventListener;
 
 use Doctrine\Common\Annotations\Reader;
-use Dunglas\ApiBundle\Api\IriConverterInterface;
 use PartKeepr\ImageBundle\Entity\Image;
 use PartKeepr\ImageBundle\Entity\TempImage;
 use PartKeepr\ImageBundle\Services\ImageService;
@@ -36,7 +35,7 @@ class TemporaryFileEventListener
     private $propertyAccessor;
 
     /**
-     * @var IriConverterInterface
+     * @var object IRI converter (was Dunglas\ApiBundle\Api\IriConverterInterface)
      */
     private $iriConverter;
 
@@ -45,7 +44,7 @@ class TemporaryFileEventListener
         ImageService $imageService,
         Reader $reader,
         PropertyAccessorInterface $propertyAccessor,
-        IriConverterInterface $iriConverter
+        $iriConverter
     ) {
         $this->uploadedFileService = $uploadedFileService;
         $this->imageService = $imageService;

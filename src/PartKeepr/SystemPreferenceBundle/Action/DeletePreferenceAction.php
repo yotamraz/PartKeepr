@@ -2,8 +2,7 @@
 
 namespace PartKeepr\SystemPreferenceBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Exception\RuntimeException;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
 use PartKeepr\SystemPreferenceBundle\Service\SystemPreferenceService;
 use Symfony\Component\HttpFoundation\Request;
@@ -32,9 +31,9 @@ class DeletePreferenceAction
      * @param Request $request
      *
      * @throws \Exception                                 If the format is invalid
-     * @throws RuntimeException|RootNodeNotFoundException
+     * @throws \RuntimeException|RootNodeNotFoundException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return void
      */
     public function __invoke(Request $request)
     {

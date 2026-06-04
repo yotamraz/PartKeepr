@@ -4,10 +4,7 @@ namespace PartKeepr\BatchJobBundle\Action;
 
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\QueryBuilder;
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\IriConverter;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\BatchJobBundle\Entity\BatchJob;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
 use PartKeepr\DoctrineReflectionBundle\Filter\AdvancedSearchFilter;
@@ -20,7 +17,7 @@ class ExecuteBatchJobAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -30,7 +27,7 @@ class ExecuteBatchJobAction
     private $em;
 
     /**
-     * @var IriConverter
+     * @var object IRI converter (was Dunglas\ApiBundle\Api\IriConverter)
      */
     private $iriConverter;
 
@@ -45,8 +42,8 @@ class ExecuteBatchJobAction
     private $reflectionService;
 
     public function __construct(
-        DataProviderInterface $dataProvider,
-        IriConverter $iriConverter,
+        $dataProvider,
+        $iriConverter,
         EntityManager $em,
         AdvancedSearchFilter $advancedSearchFilter,
         ReflectionService $reflectionService
@@ -64,9 +61,9 @@ class ExecuteBatchJobAction
      * @param Request $request
      * @param string  $id
      *
-     * @throws RuntimeException|RootNodeNotFoundException
+     * @throws \RuntimeException|RootNodeNotFoundException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return array
      */
     public function __invoke(Request $request, $id)
     {

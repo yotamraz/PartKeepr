@@ -9,31 +9,26 @@
 namespace PartKeepr\CoreBundle\EventListener;
 
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\IriConverter;
-use Dunglas\ApiBundle\JsonLd\Response;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
 use PartKeepr\DoctrineReflectionBundle\Exception\EntityInUseException;
 use PartKeepr\DoctrineReflectionBundle\Services\DeletionService;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\GetResponseForExceptionEvent;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 /**
  * Handle referential integrity errors.
  */
-class RequestExceptionListener extends \Dunglas\ApiBundle\Hydra\EventListener\RequestExceptionListener
+class RequestExceptionListener
 {
-    use ActionUtilTrait;
-
     const FORMAT = 'jsonld';
 
     /**
-     * @var DataProviderInterface
+     * @var NormalizerInterface
      */
-    private $dataProvider;
+    private $normalizer;
 
     /**
-     * @var IriConverter
+     * @var object IRI converter service (was Dunglas\ApiBundle\Api\IriConverter)
      */
     private $iriConverter;
 
@@ -44,14 +39,12 @@ class RequestExceptionListener extends \Dunglas\ApiBundle\Hydra\EventListener\Re
 
     public function __construct(
         NormalizerInterface $normalizer,
-        DataProviderInterface $dataProvider,
-        IriConverter $iriConverter,
+        $iriConverter,
         DeletionService $deletionService
     ) {
-        $this->dataProvider = $dataProvider;
+        $this->normalizer = $normalizer;
         $this->iriConverter = $iriConverter;
         $this->deletionService = $deletionService;
-        parent::__construct($normalizer);
     }
 
     /**
@@ -68,21 +61,26 @@ class RequestExceptionListener extends \Dunglas\ApiBundle\Hydra\EventListener\Re
         $headers = [];
 
         if ($exception instanceof ForeignKeyConstraintViolationException) {
-            $item = $this->iriConverter->getItemFromIri($request->getRequestUri());
+            if ($this->iriConverter !== null) {
+                $item = $this->iriConverter->getItemFromIri($request->getRequestUri());
+            } else {
+                $item = null;
+            }
 
-            $usedIn = $this->deletionService->findUndeletableUsages($item);
-
-            $data = new EntityInUseException((string) $item, $usedIn);
+            if ($item !== null) {
+                $usedIn = $this->deletionService->findUndeletableUsages($item);
+                $data = new EntityInUseException((string) $item, $usedIn);
+            } else {
+                $data = new EntityInUseException('unknown', []);
+            }
 
             $status = Response::HTTP_FAILED_DEPENDENCY;
 
-            $event->setResponse(new \Symfony\Component\HttpFoundation\Response(
+            $event->setResponse(new Response(
                 json_encode($data),
                 $status,
                 $headers
             ));
-        } else {
-            parent::onKernelException($event);
         }
     }
 }

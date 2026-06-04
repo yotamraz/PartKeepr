@@ -2,9 +2,7 @@
 
 namespace PartKeepr\SystemPreferenceBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Exception\RuntimeException;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
 use PartKeepr\SystemPreferenceBundle\Service\SystemPreferenceService;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -42,7 +40,7 @@ class SetPreferenceAction
      * @param Request $request
      *
      * @throws \Exception                                 If the format is invalid
-     * @throws RuntimeException|RootNodeNotFoundException
+     * @throws \RuntimeException|RootNodeNotFoundException
      *
      * @return JsonResponse
      */
@@ -59,9 +57,6 @@ class SetPreferenceAction
             throw new \Exception('Invalid format');
         }
 
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType) = $this->extractAttributes($request);
 
         $serializedData = $this->serializer->normalize(

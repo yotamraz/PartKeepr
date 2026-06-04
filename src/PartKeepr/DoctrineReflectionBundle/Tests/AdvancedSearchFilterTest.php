@@ -3,7 +3,6 @@
 namespace PartKeepr\DoctrineReflectionBundle\Tests;
 
 use Doctrine\Common\DataFixtures\ProxyReferenceRepository;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\CoreBundle\Tests\WebTestCase;
 
 class AdvancedSearchFilterTest extends WebTestCase
@@ -53,9 +52,6 @@ class AdvancedSearchFilterTest extends WebTestCase
         $this->assertCount(1, $data["hydra:member"]);
         $this->assertArrayHasKey("@id", $data["hydra:member"][0]);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $this->assertEquals(
@@ -90,9 +86,6 @@ class AdvancedSearchFilterTest extends WebTestCase
         $this->assertCount(1, $data["hydra:member"]);
         $this->assertArrayHasKey("@id", $data["hydra:member"][0]);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $this->assertEquals(
@@ -105,9 +98,6 @@ class AdvancedSearchFilterTest extends WebTestCase
     {
         $client = static::makeClient(true);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $filter = [
@@ -136,9 +126,6 @@ class AdvancedSearchFilterTest extends WebTestCase
     {
         $client = static::makeClient(true);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $filter = [

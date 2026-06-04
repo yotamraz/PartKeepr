@@ -5,7 +5,6 @@ namespace PartKeepr\ImportBundle\Service;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\UnitOfWork;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\DoctrineReflectionBundle\Filter\AdvancedSearchFilter;
 use PartKeepr\DoctrineReflectionBundle\Services\ReflectionService;
 use PartKeepr\ImportBundle\Configuration\EntityConfiguration;
@@ -32,7 +31,7 @@ class ImporterService
         Registry $doctrine,
         ReflectionService $reflectionService,
         AdvancedSearchFilter $advancedSearchFilter,
-        IriConverter $iriConverter
+        $iriConverter
     ) {
         $this->em = $doctrine->getManager();
         $this->reflectionService = $reflectionService;

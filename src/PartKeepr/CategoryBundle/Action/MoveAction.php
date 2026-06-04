@@ -2,10 +2,7 @@
 
 namespace PartKeepr\CategoryBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\IriConverter;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\CategoryBundle\Exception\MissingParentCategoryException;
 use PartKeepr\CategoryBundle\Exception\RootMayNotBeMovedException;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
@@ -21,7 +18,7 @@ class MoveAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -31,13 +28,13 @@ class MoveAction
     private $registry;
 
     /**
-     * @var IriConverter
+     * @var object IRI converter (was Dunglas\ApiBundle\Api\IriConverter)
      */
     private $iriConverter;
 
     public function __construct(
-        DataProviderInterface $dataProvider,
-        IriConverter $iriConverter,
+        $dataProvider,
+        $iriConverter,
         ManagerRegistry $registry
     ) {
         $this->dataProvider = $dataProvider;
@@ -50,9 +47,9 @@ class MoveAction
      *
      * @param Request $request
      *
-     * @throws RuntimeException|RootNodeNotFoundException|RootMayNotBeMovedException|MissingParentCategoryException
+     * @throws \RuntimeException|RootNodeNotFoundException|RootMayNotBeMovedException|MissingParentCategoryException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return Response
      */
     public function __invoke(Request $request, $id)
     {

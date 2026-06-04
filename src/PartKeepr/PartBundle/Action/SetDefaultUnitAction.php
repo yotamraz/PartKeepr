@@ -2,9 +2,7 @@
 
 namespace PartKeepr\PartBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\PartBundle\Entity\PartMeasurementUnit;
 use PartKeepr\PartBundle\Services\PartMeasurementUnitService;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,11 +17,11 @@ class SetDefaultUnitAction
     private $partMeasurementUnitService;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
-    public function __construct(DataProviderInterface $dataProvider, PartMeasurementUnitService $partMeasurementUnitService)
+    public function __construct($dataProvider, PartMeasurementUnitService $partMeasurementUnitService)
     {
         $this->dataProvider = $dataProvider;
         $this->partMeasurementUnitService = $partMeasurementUnitService;
@@ -35,9 +33,9 @@ class SetDefaultUnitAction
      * @param Request $request The request
      * @param int     $id      The ID of the part
      *
-     * @throws RuntimeException
+     * @throws \RuntimeException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return mixed
      */
     public function __invoke(Request $request, $id)
     {

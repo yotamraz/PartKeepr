@@ -3,9 +3,7 @@
 namespace PartKeepr\PartBundle\Action;
 
 use Doctrine\ORM\EntityManager;
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\PartBundle\Entity\Part;
 use PartKeepr\PartBundle\Services\PartService;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +18,7 @@ class GetPartsAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -34,7 +32,7 @@ class GetPartsAction
      */
     private $partService;
 
-    public function __construct(DataProviderInterface $dataProvider, EntityManager $em, PartService $partService)
+    public function __construct($dataProvider, EntityManager $em, PartService $partService)
     {
         $this->dataProvider = $dataProvider;
         $this->em = $em;
@@ -46,9 +44,9 @@ class GetPartsAction
      *
      * @param Request $request
      *
-     * @throws RuntimeException
+     * @throws \RuntimeException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return mixed
      */
     public function __invoke(Request $request)
     {

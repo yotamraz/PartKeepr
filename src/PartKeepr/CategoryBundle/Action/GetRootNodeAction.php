@@ -2,9 +2,7 @@
 
 namespace PartKeepr\CategoryBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Exception\RuntimeException;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use Gedmo\Tree\Entity\Repository\AbstractTreeRepository;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
 use Symfony\Bridge\Doctrine\ManagerRegistry;
@@ -32,16 +30,16 @@ class GetRootNodeAction
      *
      * @param Request $request
      *
-     * @throws RuntimeException|RootNodeNotFoundException
+     * @throws \RuntimeException|RootNodeNotFoundException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return mixed
      */
     public function __invoke(Request $request)
     {
         list($resourceType) = $this->extractAttributes($request);
 
         /*
-         * @var ResourceInterface $resourceType
+         * @var $resourceType object
          */
         $repository = $this->manager->getRepository($resourceType->getEntityClass());
 

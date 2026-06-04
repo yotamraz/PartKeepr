@@ -2,9 +2,7 @@
 
 namespace PartKeepr\AuthBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Exception\RuntimeException;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\AuthBundle\Services\UserPreferenceService;
 use PartKeepr\AuthBundle\Services\UserService;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
@@ -50,9 +48,9 @@ class SetPreferenceAction
      * @param Request $request
      *
      * @throws \Exception                                 If the format is invalid
-     * @throws RuntimeException|RootNodeNotFoundException
+     * @throws \RuntimeException|RootNodeNotFoundException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return JsonResponse
      */
     public function __invoke(Request $request)
     {
@@ -71,10 +69,6 @@ class SetPreferenceAction
         }
 
         list($resourceType) = $this->extractAttributes($request);
-
-        /*
-         * @var ResourceInterface $resourceType
-         */
 
         $serializedData = $this->serializer->normalize(
             $preference,

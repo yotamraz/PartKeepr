@@ -2,8 +2,7 @@
 
 namespace PartKeepr\ProjectBundle\Controller;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use FOS\RestBundle\Controller\AbstractFOSRestController;
 use PartKeepr\ProjectBundle\Entity\ProjectPart;
 use PartKeepr\ProjectBundle\Entity\Report;
@@ -22,9 +21,6 @@ class ProjectReportController extends AbstractFOSRestController
      */
     public function createReportAction(Request $request)
     {
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType, $format) = $this->extractAttributes($request);
         $report = $this->get("api.serializer")->deserialize(
             $request->getContent(),

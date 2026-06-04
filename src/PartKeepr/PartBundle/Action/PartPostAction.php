@@ -2,9 +2,7 @@
 
 namespace PartKeepr\PartBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Exception\RuntimeException;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\PartBundle\Entity\Part;
 use PartKeepr\PartBundle\Exceptions\InternalPartNumberNotUniqueException;
 use PartKeepr\PartBundle\Exceptions\PartLimitExceededException;
@@ -39,7 +37,7 @@ class PartPostAction
      *
      * @param Request $request
      *
-     * @throws RuntimeException
+     * @throws \RuntimeException
      * @throws PartLimitExceededException
      * @throws InternalPartNumberNotUniqueException
      *
@@ -51,9 +49,6 @@ class PartPostAction
             throw new PartLimitExceededException();
         }
 
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType, $format) = $this->extractAttributes($request);
 
         /**

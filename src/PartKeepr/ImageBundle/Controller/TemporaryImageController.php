@@ -2,8 +2,7 @@
 
 namespace PartKeepr\ImageBundle\Controller;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use FOS\RestBundle\Controller\Annotations\RequestParam;
 use FOS\RestBundle\Controller\Annotations\View;
 use PartKeepr\ImageBundle\Entity\TempImage;
@@ -52,9 +51,6 @@ class TemporaryImageController extends ImageController
         $this->getDoctrine()->getManager()->persist($image);
         $this->getDoctrine()->getManager()->flush();
 
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType) = $this->extractAttributes($request);
 
         $serializedData = $this->get('serializer')->normalize(

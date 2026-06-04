@@ -3,7 +3,6 @@
 namespace PartKeepr\PartBundle\Tests;
 
 use Doctrine\Common\DataFixtures\ProxyReferenceRepository;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\CoreBundle\Tests\WebTestCase;
 
 class InternalPartNumberTest extends WebTestCase
@@ -31,9 +30,6 @@ class InternalPartNumberTest extends WebTestCase
     {
         $client = static::makeClient(true);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $part = [

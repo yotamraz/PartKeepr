@@ -3,7 +3,6 @@
 namespace PartKeepr\CategoryBundle\Tests;
 
 use Doctrine\Common\DataFixtures\ProxyReferenceRepository;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\CoreBundle\Tests\WebTestCase;
 
 abstract class AbstractCategoryCreateTest extends WebTestCase
@@ -28,9 +27,6 @@ abstract class AbstractCategoryCreateTest extends WebTestCase
 
         $rootCategory = $this->fixtures->getReference($this->getReferencePrefix().'.root');
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $request = [
@@ -67,9 +63,6 @@ abstract class AbstractCategoryCreateTest extends WebTestCase
     {
         $client = static::makeClient(true);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $request = [

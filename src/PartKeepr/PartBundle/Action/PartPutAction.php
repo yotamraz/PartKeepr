@@ -2,10 +2,7 @@
 
 namespace PartKeepr\PartBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\AuthBundle\Exceptions\UserLimitReachedException;
 use PartKeepr\AuthBundle\Exceptions\UserProtectedException;
 use PartKeepr\PartBundle\Entity\Part;
@@ -20,7 +17,7 @@ class PartPutAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -35,7 +32,7 @@ class PartPutAction
     private $partService;
 
     public function __construct(
-        DataProviderInterface $dataProvider,
+        $dataProvider,
         SerializerInterface $serializer,
         PartService $partService
     ) {
@@ -51,7 +48,7 @@ class PartPutAction
      * @param string|int $id
      *
      * @throws NotFoundHttpException
-     * @throws RuntimeException
+     * @throws \RuntimeException
      * @throws UserProtectedException
      * @throws UserLimitReachedException
      *
@@ -59,9 +56,6 @@ class PartPutAction
      */
     public function __invoke(Request $request, $id)
     {
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType, $format) = $this->extractAttributes($request);
 
         /*

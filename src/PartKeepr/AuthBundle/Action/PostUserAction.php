@@ -2,10 +2,7 @@
 
 namespace PartKeepr\AuthBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\AuthBundle\Entity\User;
 use PartKeepr\AuthBundle\Exceptions\UserLimitReachedException;
 use PartKeepr\AuthBundle\Services\UserService;
@@ -18,7 +15,7 @@ class PostUserAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -33,7 +30,7 @@ class PostUserAction
     private $userService;
 
     public function __construct(
-        DataProviderInterface $dataProvider,
+        $dataProvider,
         SerializerInterface $serializer,
         UserService $userService
     ) {
@@ -48,16 +45,13 @@ class PostUserAction
      * @param Request $request
      *
      * @throws NotFoundHttpException
-     * @throws RuntimeException
+     * @throws \RuntimeException
      * @throws UserLimitReachedException
      *
      * @return mixed
      */
     public function __invoke(Request $request)
     {
-        /**
-         * @var ResourceInterface
-         */
         list($resourceType, $format) = $this->extractAttributes($request);
 
         if ($this->userService->checkUserLimit() === true) {

@@ -4,7 +4,6 @@ namespace PartKeepr\PartBundle\Tests;
 
 use Doctrine\Common\DataFixtures\ProxyReferenceRepository;
 use Doctrine\ORM\Query;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\CoreBundle\Tests\WebTestCase;
 use PartKeepr\PartBundle\Entity\Part;
 
@@ -50,9 +49,6 @@ class StockTest extends WebTestCase
         $part = $this->fixtures->getReference('part.1');
         $oldStockLevel = $this->getStockLevel($part);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $iri = $iriConverter->getIriFromItem($part);
@@ -89,9 +85,6 @@ class StockTest extends WebTestCase
         $part = $this->fixtures->getReference('part.1');
         $oldStockLevel = $this->getStockLevel($part);
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $iri = $iriConverter->getIriFromItem($part);
@@ -127,9 +120,6 @@ class StockTest extends WebTestCase
          */
         $part = $this->fixtures->getReference('part.1');
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $iri = $iriConverter->getIriFromItem($part);

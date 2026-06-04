@@ -2,9 +2,7 @@
 
 namespace PartKeepr\TipOfTheDayBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\AuthBundle\Services\UserService;
 use PartKeepr\TipOfTheDayBundle\Entity\TipOfTheDayHistory;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,7 +12,7 @@ class GetTipHistoryCollectionAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -23,7 +21,7 @@ class GetTipHistoryCollectionAction
      */
     private $userService;
 
-    public function __construct(DataProviderInterface $dataProvider, UserService $userService)
+    public function __construct($dataProvider, UserService $userService)
     {
         $this->dataProvider = $dataProvider;
         $this->userService = $userService;
@@ -34,9 +32,9 @@ class GetTipHistoryCollectionAction
      *
      * @param Request $request
      *
-     * @throws RuntimeException
+     * @throws \RuntimeException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return array
      */
     public function __invoke(Request $request)
     {

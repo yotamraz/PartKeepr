@@ -3,7 +3,6 @@
 namespace PartKeepr\CategoryBundle\Tests;
 
 use Doctrine\Common\DataFixtures\ProxyReferenceRepository;
-use Dunglas\ApiBundle\Api\IriConverter;
 use PartKeepr\CategoryBundle\Entity\AbstractCategory;
 use PartKeepr\CoreBundle\Tests\WebTestCase;
 
@@ -34,9 +33,6 @@ abstract class AbstractMoveCategoryTest extends WebTestCase
         $secondCategory = $this->fixtures->getReference($this->getReferencePrefix().'.second');
         $rootCategory = $this->fixtures->getReference($this->getReferencePrefix().'.root');
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $iri = $iriConverter->getIriFromItem($secondCategory);

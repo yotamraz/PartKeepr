@@ -2,9 +2,7 @@
 
 namespace PartKeepr\AuthBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\AuthBundle\Entity\User;
 use PartKeepr\AuthBundle\Exceptions\UserProtectedException;
 use PartKeepr\AuthBundle\Services\UserPreferenceService;
@@ -20,7 +18,7 @@ class DeleteUserAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -35,7 +33,7 @@ class DeleteUserAction
     private $userPreferenceService;
 
     public function __construct(
-        DataProviderInterface $dataProvider,
+        $dataProvider,
         UserService $userService,
         UserPreferenceService $userPreferenceService
     ) {
@@ -51,7 +49,7 @@ class DeleteUserAction
      * @param string|int $id
      *
      * @throws NotFoundHttpException
-     * @throws RuntimeException
+     * @throws \RuntimeException
      * @throws UserProtectedException
      *
      * @return mixed

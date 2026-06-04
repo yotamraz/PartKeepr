@@ -4,9 +4,6 @@ namespace PartKeepr\DoctrineReflectionBundle\Filter;
 
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
-use Dunglas\ApiBundle\Api\IriConverterInterface;
-use Dunglas\ApiBundle\Api\ResourceInterface;
-use Dunglas\ApiBundle\Doctrine\Orm\Filter\AbstractFilter;
 use PartKeepr\DoctrineReflectionBundle\Services\FilterService;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
@@ -25,10 +22,10 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
  *
  * You can also specify multiple filters with different operators and values.
  */
-class AdvancedSearchFilter extends AbstractFilter
+class AdvancedSearchFilter
 {
     /**
-     * @var IriConverterInterface
+     * @var object|null IRI converter service (was Dunglas\ApiBundle\Api\IriConverterInterface)
      */
     private $iriConverter;
 
@@ -51,37 +48,53 @@ class AdvancedSearchFilter extends AbstractFilter
     private $joins = [];
 
     /**
+     * @var ManagerRegistry
+     */
+    private $managerRegistry;
+
+    /**
      * @param ManagerRegistry           $managerRegistry
-     * @param IriConverterInterface     $iriConverter
+     * @param object                    $iriConverter      IRI converter service
      * @param PropertyAccessorInterface $propertyAccessor
      * @param RequestStack              $requestStack
+     * @param FilterService             $filterService
      * @param null|array                $properties       Null to allow filtering on all properties with the exact
      *                                                    strategy or a map of property name with strategy.
      */
     public function __construct(
         ManagerRegistry $managerRegistry,
-        IriConverterInterface $iriConverter,
+        $iriConverter,
         PropertyAccessorInterface $propertyAccessor,
         RequestStack $requestStack,
         FilterService $filterService,
         array $properties = null
     ) {
-        parent::__construct($managerRegistry, $properties);
+        $this->managerRegistry = $managerRegistry;
         $this->requestStack = $requestStack;
         $this->iriConverter = $iriConverter;
         $this->filterService = $filterService;
         $this->propertyAccessor = $propertyAccessor;
     }
 
-    public function getDescription(ResourceInterface $resource)
+    /**
+     * Returns an empty description array.
+     *
+     * @param object $resource The API resource
+     *
+     * @return array
+     */
+    public function getDescription($resource)
     {
         return [];
     }
 
     /**
-     * {@inheritdoc}
+     * Applies filters from the current request to the query builder.
+     *
+     * @param object       $resource     The API resource
+     * @param QueryBuilder $queryBuilder The query builder
      */
-    public function apply(ResourceInterface $resource, QueryBuilder $queryBuilder)
+    public function apply($resource, QueryBuilder $queryBuilder)
     {
         $request = $this->requestStack->getCurrentRequest();
         if (null === $request) {

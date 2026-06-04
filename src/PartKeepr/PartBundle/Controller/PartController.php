@@ -2,7 +2,6 @@
 
 namespace PartKeepr\PartBundle\Controller;
 
-use Dunglas\ApiBundle\Api\IriConverter;
 use FOS\RestBundle\Controller\Annotations\View;
 use FOS\RestBundle\Controller\AbstractFOSRestController;
 use PartKeepr\PartBundle\Entity\Part;
@@ -25,9 +24,6 @@ class PartController extends AbstractFOSRestController
      */
     public function massRemoveStockAction(Request $request)
     {
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->get('api.iri_converter');
 
         $removals = json_decode($request->get('removals'));

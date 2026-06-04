@@ -2,7 +2,6 @@
 
 namespace PartKeepr\CoreBundle\Tests;
 
-use Dunglas\ApiBundle\Api\IriConverter;
 
 class SystemNoticeTest extends WebTestCase
 {
@@ -18,9 +17,6 @@ class SystemNoticeTest extends WebTestCase
         $systemNoticeService = $this->getContainer()->get('partkeepr.systemnoticeservice');
         $notice = $systemNoticeService->createUniqueSystemNotice('FOO', 'BAR', 'DING');
 
-        /**
-         * @var IriConverter
-         */
         $iriConverter = $this->getContainer()->get('api.iri_converter');
 
         $iri = $iriConverter->getIriFromItem($notice);

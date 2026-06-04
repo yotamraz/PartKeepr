@@ -2,9 +2,7 @@
 
 namespace PartKeepr\PartBundle\Action;
 
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\AuthBundle\Services\UserService;
 use PartKeepr\CategoryBundle\Exception\RootNodeNotFoundException;
 use PartKeepr\PartBundle\Entity\Part;
@@ -20,7 +18,7 @@ class SetStockAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -35,7 +33,7 @@ class SetStockAction
     private $userService;
 
     public function __construct(
-        DataProviderInterface $dataProvider,
+        $dataProvider,
         UserService $userService,
         ManagerRegistry $registry
     ) {
@@ -50,9 +48,9 @@ class SetStockAction
      * @param Request $request The request
      * @param int     $id      The ID of the part
      *
-     * @throws RuntimeException|RootNodeNotFoundException
+     * @throws \RuntimeException|RootNodeNotFoundException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return mixed
      */
     public function __invoke(Request $request, $id)
     {

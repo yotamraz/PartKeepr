@@ -3,9 +3,7 @@
 namespace PartKeepr\CoreBundle\Action;
 
 use Doctrine\ORM\EntityManager;
-use Dunglas\ApiBundle\Action\ActionUtilTrait;
-use Dunglas\ApiBundle\Exception\RuntimeException;
-use Dunglas\ApiBundle\Model\DataProviderInterface;
+use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use PartKeepr\CoreBundle\Entity\SystemNotice;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -14,7 +12,7 @@ class SystemNoticeAcknowledgeAction
     use ActionUtilTrait;
 
     /**
-     * @var DataProviderInterface
+     * @var object Data provider (was Dunglas\ApiBundle\Model\DataProviderInterface)
      */
     private $dataProvider;
 
@@ -24,7 +22,7 @@ class SystemNoticeAcknowledgeAction
     private $entityManager;
 
     public function __construct(
-        DataProviderInterface $dataProvider,
+        $dataProvider,
         EntityManager $entityManager
     ) {
         $this->dataProvider = $dataProvider;
@@ -37,9 +35,9 @@ class SystemNoticeAcknowledgeAction
      * @param Request $request The request
      * @param int     $id      The ID of the system notice
      *
-     * @throws RuntimeException
+     * @throws \RuntimeException
      *
-     * @return array|\Dunglas\ApiBundle\Model\PaginatorInterface|\Traversable
+     * @return mixed
      */
     public function __invoke(Request $request, $id)
     {
