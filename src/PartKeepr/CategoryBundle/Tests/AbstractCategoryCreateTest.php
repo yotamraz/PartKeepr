@@ -13,7 +13,7 @@ abstract class AbstractCategoryCreateTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [
@@ -52,10 +52,10 @@ abstract class AbstractCategoryCreateTest extends WebTestCase
 
         $responseObject = json_decode($client->getResponse()->getContent());
 
-        $this->assertInternalType('object', $responseObject);
+        $this->assertIsObject($responseObject);
 
-        $this->assertObjectHasAttribute('@id', $responseObject);
-        $this->assertObjectHasAttribute('name', $responseObject);
+        $this->assertTrue(property_exists($responseObject, '@id'));
+        $this->assertTrue(property_exists($responseObject, 'name'));
 
         $item = $iriConverter->getItemFromIri($responseObject->{'@id'});
 
@@ -90,8 +90,8 @@ abstract class AbstractCategoryCreateTest extends WebTestCase
 
         $responseObject = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('@type', $responseObject);
-        $this->assertObjectHasAttribute('hydra:description', $responseObject);
+        $this->assertTrue(property_exists($responseObject, '@type'));
+        $this->assertTrue(property_exists($responseObject, 'hydra:description'));
 
         $this->assertEquals('There may be only one root node', $responseObject->{'hydra:description'});
     }

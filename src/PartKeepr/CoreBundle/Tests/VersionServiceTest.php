@@ -6,7 +6,7 @@ use PartKeepr\CoreBundle\Services\VersionService;
 
 class VersionServiceTest extends WebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures([]);
     }
@@ -33,7 +33,7 @@ class VersionServiceTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('hydra:member', $response);
+        $this->assertTrue(property_exists($response, 'hydra:member'));
         $this->assertEquals(1, count($response->{'hydra:member'}));
 
         $versionEntry = $response->{'hydra:member'}[0];

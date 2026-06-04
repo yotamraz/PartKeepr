@@ -2,9 +2,10 @@
 
 namespace PartKeepr\SiPrefixBundle\Tests\Model;
 
+use PHPUnit\Framework\TestCase;
 use PartKeepr\SiPrefixBundle\Entity\SiPrefix;
 
-class SiPrefixTest extends \PHPUnit_Framework_TestCase
+class SiPrefixTest extends TestCase
 {
     public function testPrefix()
     {

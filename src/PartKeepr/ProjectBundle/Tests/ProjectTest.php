@@ -17,7 +17,7 @@ class ProjectTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [
@@ -105,17 +105,17 @@ class ProjectTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('@type', $response);
+        $this->assertTrue(property_exists($response, '@type'));
         $this->assertEquals('Project', $response->{'@type'});
 
-        $this->assertObjectHasAttribute('name', $response);
+        $this->assertTrue(property_exists($response, 'name'));
         $this->assertEquals('foobar', $response->name);
 
-        $this->assertObjectHasAttribute('description', $response);
+        $this->assertTrue(property_exists($response, 'description'));
         $this->assertEquals('testdescription', $response->description);
 
-        $this->assertObjectHasAttribute('parts', $response);
-        $this->assertInternalType('array', $response->parts);
+        $this->assertTrue(property_exists($response, 'parts'));
+        $this->assertIsArray($response->parts);
 
         $this->assertEquals(2, count($response->parts));
         $this->assertArrayHasKey(0, $response->parts);
@@ -124,7 +124,7 @@ class ProjectTest extends WebTestCase
         $this->assertEquals('testremark', $response->parts[0]->remarks);
         $this->assertEquals('Part', $response->parts[0]->part->{'@type'});
 
-        $this->assertObjectHasAttribute('attachments', $response);
+        $this->assertTrue(property_exists($response, 'attachments'));
         $this->assertEquals(1, count($response->attachments));
         $this->assertArrayHasKey(0, $response->attachments);
         $this->assertEquals('ProjectAttachment', $response->attachments[0]->{'@type'});
@@ -159,7 +159,7 @@ class ProjectTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertInternalType('array', $response->parts);
+        $this->assertIsArray($response->parts);
         $this->assertArrayNotHasKey(
             1,
             $response->parts,
@@ -206,7 +206,7 @@ class ProjectTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertInternalType('array', $response->attachments);
+        $this->assertIsArray($response->attachments);
         $this->assertArrayNotHasKey(
             1,
             $response->attachments,
@@ -240,11 +240,11 @@ class ProjectTest extends WebTestCase
 
         $project = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute("parts", $project);
-        $this->assertInternalType("array", $project->parts);
+        $this->assertTrue(property_exists($project, "parts"));
+        $this->assertIsArray($project->parts);
 
         foreach ($project->parts as $part) {
-            $this->assertObjectNotHasAttribute("project", $part);
+            $this->assertFalse(property_exists($part, "project"));
         }
     }
 }

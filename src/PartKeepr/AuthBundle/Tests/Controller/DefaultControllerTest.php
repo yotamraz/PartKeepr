@@ -13,7 +13,7 @@ class DefaultControllerTest extends WebTestCase
      */
     private $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [

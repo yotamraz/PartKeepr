@@ -6,7 +6,7 @@ use PartKeepr\CoreBundle\Tests\WebTestCase;
 
 class SyncTipsTest extends WebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures([]);
     }

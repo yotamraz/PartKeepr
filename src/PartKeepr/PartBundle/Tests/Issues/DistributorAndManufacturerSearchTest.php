@@ -22,7 +22,7 @@ class DistributorAndManufacturerSearchTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [

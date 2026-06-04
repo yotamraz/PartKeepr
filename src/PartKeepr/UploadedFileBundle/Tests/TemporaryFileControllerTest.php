@@ -7,7 +7,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class TemporaryFileControllerTest extends WebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures([]);
     }
@@ -38,9 +38,9 @@ class TemporaryFileControllerTest extends WebTestCase
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('success', $response);
-        $this->assertObjectHasAttribute('image', $response);
-        $this->assertObjectHasAttribute('response', $response);
+        $this->assertTrue(property_exists($response, 'success'));
+        $this->assertTrue(property_exists($response, 'image'));
+        $this->assertTrue(property_exists($response, 'response'));
 
         $this->assertEquals(true, $response->success);
 
@@ -59,8 +59,8 @@ class TemporaryFileControllerTest extends WebTestCase
         ];
 
         foreach ($propertiesToCheck as $property) {
-            $this->assertObjectHasAttribute($property, $response->image);
-            $this->assertObjectHasAttribute($property, $response->response);
+            $this->assertTrue(property_exists($response->image, $property));
+            $this->assertTrue(property_exists($response->response, $property));
         }
 
         $this->assertEquals(filesize($file), $response->image->size);
@@ -96,9 +96,9 @@ class TemporaryFileControllerTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('success', $response);
-        $this->assertObjectHasAttribute('image', $response);
-        $this->assertObjectHasAttribute('response', $response);
+        $this->assertTrue(property_exists($response, 'success'));
+        $this->assertTrue(property_exists($response, 'image'));
+        $this->assertTrue(property_exists($response, 'response'));
     }
 
     public function testUploadException()
@@ -115,7 +115,7 @@ class TemporaryFileControllerTest extends WebTestCase
 
         $attribute = '@type';
 
-        $this->assertObjectHasAttribute($attribute, $response);
+        $this->assertTrue(property_exists($response, $attribute));
         $this->assertEquals('Error', $response->$attribute);
     }
 
@@ -157,7 +157,7 @@ class TemporaryFileControllerTest extends WebTestCase
         ];
 
         foreach ($propertiesToCheck as $property) {
-            $this->assertObjectHasAttribute($property, $response);
+            $this->assertTrue(property_exists($response, $property));
         }
 
         $this->assertEquals(filesize($file), $response->size);

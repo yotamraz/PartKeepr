@@ -22,7 +22,7 @@ class UserPreferenceServiceTest extends WebTestCase
 
         $preferences = $service->getPreferences($user);
 
-        $this->assertInternalType('array', $preferences);
+        $this->assertIsArray($preferences);
 
         $this->assertArrayHasKey(0, $preferences);
         $this->assertEquals(get_class($preferences[0]), "PartKeepr\AuthBundle\Entity\UserPreference");
@@ -60,7 +60,7 @@ class UserPreferenceServiceTest extends WebTestCase
             true
         );
 
-        $this->setExpectedException("PartKeepr\AuthBundle\Exceptions\UserPreferenceNotFoundException");
+        $this->expectException(\PartKeepr\AuthBundle\Exceptions\UserPreferenceNotFoundException::class);
         $service->getPreference($user, 'BLA');
     }
 }

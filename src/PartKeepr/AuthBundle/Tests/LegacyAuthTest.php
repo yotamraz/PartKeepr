@@ -7,7 +7,7 @@ use PartKeepr\CoreBundle\Tests\WebTestCase;
 
 class LegacyAuthTest extends WebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures([]);
     }

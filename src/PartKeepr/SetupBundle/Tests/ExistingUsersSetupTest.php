@@ -6,7 +6,7 @@ use PartKeepr\CoreBundle\Tests\SetupWebTestCase;
 
 class ExistingUsersSetupTest extends SetupWebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures([]);
     }

@@ -16,7 +16,7 @@ class UserTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         /**
          * @var ORMExecutor
@@ -133,7 +133,7 @@ class UserTest extends WebTestCase
         $response = json_decode($client->getResponse()->getContent());
 
         $this->assertEquals(500, $client->getResponse()->getStatusCode());
-        $this->assertObjectHasAttribute('@type', $response);
+        $this->assertTrue(property_exists($response, '@type'));
         $this->assertEquals('Error', $response->{'@type'});
     }
 
@@ -168,14 +168,14 @@ class UserTest extends WebTestCase
 
         $exception = new UserProtectedException();
         $this->assertEquals(500, $client->getResponse()->getStatusCode());
-        $this->assertObjectHasAttribute('hydra:description', $response);
+        $this->assertTrue(property_exists($response, 'hydra:description'));
         $this->assertEquals($exception->getMessageKey(), $response->{'hydra:description'});
 
         $client->request('DELETE', $iri);
 
         $response = json_decode($client->getResponse()->getContent());
         $this->assertEquals(500, $client->getResponse()->getStatusCode());
-        $this->assertObjectHasAttribute('hydra:description', $response);
+        $this->assertTrue(property_exists($response, 'hydra:description'));
         $this->assertEquals($exception->getMessageKey(), $response->{'hydra:description'});
     }
 

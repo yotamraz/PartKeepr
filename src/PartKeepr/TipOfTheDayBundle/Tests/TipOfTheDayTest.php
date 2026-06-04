@@ -13,7 +13,7 @@ class TipOfTheDayTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [
@@ -44,8 +44,8 @@ class TipOfTheDayTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('name', $response);
-        $this->assertObjectHasAttribute('@type', $response);
+        $this->assertTrue(property_exists($response, 'name'));
+        $this->assertTrue(property_exists($response, '@type'));
 
         $this->assertEquals('TipOfTheDay', $response->{'@type'});
         $this->assertEquals('FOO', $response->name);
@@ -57,8 +57,8 @@ class TipOfTheDayTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('@type', $response);
-        $this->assertObjectHasAttribute('hydra:member', $response);
+        $this->assertTrue(property_exists($response, '@type'));
+        $this->assertTrue(property_exists($response, 'hydra:member'));
 
         $this->assertEquals('hydra:Collection', $response->{'@type'});
 
@@ -79,8 +79,8 @@ class TipOfTheDayTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('@type', $response);
-        $this->assertObjectHasAttribute('hydra:member', $response);
+        $this->assertTrue(property_exists($response, '@type'));
+        $this->assertTrue(property_exists($response, 'hydra:member'));
 
         $this->assertEquals('hydra:Collection', $response->{'@type'});
 

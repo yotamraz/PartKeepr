@@ -6,7 +6,7 @@ use PartKeepr\CoreBundle\Tests\WebTestCase;
 
 class UserPreferenceTest extends WebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures(
             [
@@ -35,10 +35,10 @@ class UserPreferenceTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertInternalType('object', $response, var_export($client->getResponse()->getContent(), true));
+        $this->assertIsObject($response, var_export($client->getResponse()->getContent(), true));
 
-        $this->assertObjectHasAttribute('preferenceKey', $response);
-        $this->assertObjectHasAttribute('preferenceValue', $response);
+        $this->assertTrue(property_exists($response, 'preferenceKey'));
+        $this->assertTrue(property_exists($response, 'preferenceValue'));
         $this->assertEquals('foobar', $response->preferenceKey);
         $this->assertEquals('1234', $response->preferenceValue);
 
@@ -52,12 +52,12 @@ class UserPreferenceTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertInternalType('array', $response);
+        $this->assertIsArray($response);
 
         $preference = $response[0];
 
-        $this->assertObjectHasAttribute('preferenceKey', $preference);
-        $this->assertObjectHasAttribute('preferenceValue', $preference);
+        $this->assertTrue(property_exists($preference, 'preferenceKey'));
+        $this->assertTrue(property_exists($preference, 'preferenceValue'));
         $this->assertEquals('foobar', $preference->preferenceKey);
         $this->assertEquals('1234', $preference->preferenceValue);
     }

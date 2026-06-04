@@ -31,7 +31,7 @@ class FileControllerTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute('image', $response);
+        $this->assertTrue(property_exists($response, 'image'));
 
         $property = '@id';
         $uri = $response->image->$property;

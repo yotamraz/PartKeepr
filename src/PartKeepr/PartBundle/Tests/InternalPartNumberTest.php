@@ -13,7 +13,7 @@ class InternalPartNumberTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [
@@ -65,10 +65,10 @@ class InternalPartNumberTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertObjectHasAttribute("@type", $response);
-        $this->assertObjectHasAttribute("@context", $response);
-        $this->assertObjectHasAttribute('hydra:title', $response);
-        $this->assertObjectHasAttribute('hydra:description', $response);
+        $this->assertTrue(property_exists($response, "@type"));
+        $this->assertTrue(property_exists($response, "@context"));
+        $this->assertTrue(property_exists($response, 'hydra:title'));
+        $this->assertTrue(property_exists($response, 'hydra:description'));
 
         $this->assertEquals('/api/contexts/Error', $response->{'@context'});
         $this->assertEquals('Error', $response->{'@type'});

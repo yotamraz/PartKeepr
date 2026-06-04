@@ -15,7 +15,7 @@ class StockTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [
@@ -75,7 +75,7 @@ class StockTest extends WebTestCase
         $newStockLevel = $this->getStockLevel($part);
 
         $this->assertEquals($oldStockLevel + 5, $newStockLevel);
-        $this->assertObjectHasAttribute('stockLevel', $result);
+        $this->assertTrue(property_exists($result, 'stockLevel'));
         $this->assertEquals($newStockLevel, $result->stockLevel);
     }
 
@@ -114,7 +114,7 @@ class StockTest extends WebTestCase
         $newStockLevel = $this->getStockLevel($part);
 
         $this->assertEquals($oldStockLevel - 7, $newStockLevel);
-        $this->assertObjectHasAttribute('stockLevel', $result);
+        $this->assertTrue(property_exists($result, 'stockLevel'));
         $this->assertEquals($newStockLevel, $result->stockLevel);
     }
 
@@ -152,7 +152,7 @@ class StockTest extends WebTestCase
         $newStockLevel = $this->getStockLevel($part);
 
         $this->assertEquals(33, $newStockLevel);
-        $this->assertObjectHasAttribute('stockLevel', $result);
+        $this->assertTrue(property_exists($result, 'stockLevel'));
         $this->assertEquals($newStockLevel, $result->stockLevel);
     }
 }

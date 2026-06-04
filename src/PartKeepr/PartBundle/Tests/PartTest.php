@@ -3,7 +3,7 @@
 namespace PartKeepr\PartBundle\Tests;
 
 use Doctrine\Common\DataFixtures\ProxyReferenceRepository;
-use Liip\FunctionalTestBundle\Test\WebTestCase;
+use PartKeepr\CoreBundle\Tests\WebTestCase;
 use PartKeepr\PartBundle\Entity\Part;
 use PartKeepr\PartBundle\Entity\PartAttachment;
 use PartKeepr\PartBundle\Entity\PartDistributor;
@@ -16,7 +16,7 @@ class PartTest extends WebTestCase
      */
     protected $fixtures;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->fixtures = $this->loadFixtures(
             [
@@ -30,11 +30,10 @@ class PartTest extends WebTestCase
         )->getReferenceRepository();
     }
 
-    /**
-     * @expectedException PartKeepr\PartBundle\Exceptions\CategoryNotAssignedException
-     */
     public function testCategoryRequired()
     {
+        $this->expectException(\PartKeepr\PartBundle\Exceptions\CategoryNotAssignedException::class);
+
         $part = new Part();
         $part->setName('TEST');
         $part->setStorageLocation($this->fixtures->getReference('storagelocation.first'));
@@ -43,11 +42,10 @@ class PartTest extends WebTestCase
         $this->getContainer()->get('doctrine.orm.default_entity_manager')->flush($part);
     }
 
-    /**
-     * @expectedException PartKeepr\PartBundle\Exceptions\StorageLocationNotAssignedException
-     */
     public function testStorageLocationRequired()
     {
+        $this->expectException(\PartKeepr\PartBundle\Exceptions\StorageLocationNotAssignedException::class);
+
         $part = new Part();
         $part->setName('TEST');
         $part->setCategory($this->getContainer()->get('partkeepr.part.category_service')->getRootNode());

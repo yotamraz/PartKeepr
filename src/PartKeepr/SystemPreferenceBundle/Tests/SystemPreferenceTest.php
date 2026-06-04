@@ -7,7 +7,7 @@ use PartKeepr\SystemPreferenceBundle\Exceptions\SystemPreferenceNotFoundExceptio
 
 class SystemPreferenceTest extends WebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures([]);
     }

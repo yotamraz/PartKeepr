@@ -15,12 +15,12 @@ class SystemInformationTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertInternalType('array', $response);
+        $this->assertIsArray($response);
 
-        $this->assertInternalType('object', $response[0]);
-        $this->assertObjectHasAttribute('category', $response[0]);
-        $this->assertObjectHasAttribute('name', $response[0]);
-        $this->assertObjectHasAttribute('value', $response[0]);
+        $this->assertIsObject($response[0]);
+        $this->assertTrue(property_exists($response[0], 'category'));
+        $this->assertTrue(property_exists($response[0], 'name'));
+        $this->assertTrue(property_exists($response[0], 'value'));
     }
 
     public function testSystemStatus()
@@ -34,10 +34,10 @@ class SystemInformationTest extends WebTestCase
 
         $response = json_decode($client->getResponse()->getContent());
 
-        $this->assertInternalType('object', $response);
-        $this->assertObjectHasAttribute('inactiveCronjobCount', $response);
-        $this->assertObjectHasAttribute('inactiveCronjobs', $response);
-        $this->assertInternalType('array', $response->inactiveCronjobs);
-        $this->assertObjectHasAttribute('schemaStatus', $response);
+        $this->assertIsObject($response);
+        $this->assertTrue(property_exists($response, 'inactiveCronjobCount'));
+        $this->assertTrue(property_exists($response, 'inactiveCronjobs'));
+        $this->assertIsArray($response->inactiveCronjobs);
+        $this->assertTrue(property_exists($response, 'schemaStatus'));
     }
 }

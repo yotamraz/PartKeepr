@@ -6,7 +6,7 @@ use Dunglas\ApiBundle\Api\IriConverter;
 
 class SystemNoticeTest extends WebTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         $this->loadFixtures([]);
     }

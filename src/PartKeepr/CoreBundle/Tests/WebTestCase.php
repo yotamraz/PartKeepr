@@ -15,9 +15,9 @@ namespace PartKeepr\CoreBundle\Tests;
  */
 class WebTestCase extends \Liip\FunctionalTestBundle\Test\WebTestCase
 {
-    protected static function getKernelClass()
+    protected static function getKernelClass(): string
     {
-        $dir = isset($_SERVER['KERNEL_DIR']) ? $_SERVER['KERNEL_DIR'] : self::getPhpUnitXmlDir();
+        $dir = isset($_SERVER['KERNEL_DIR']) ? $_SERVER['KERNEL_DIR'] : static::getPhpUnitXmlDir();
 
         $class = 'AppKernel';
         $file = $dir.'/'.$class.'.php';
