@@ -21,7 +21,7 @@
         </service>
         <service id="partkeepr.listener.request_exception" class="PartKeepr\CoreBundle\EventListener\RequestExceptionListener">
             <argument type="service" id="api.serializer" on-invalid="null" />
-            <argument type="service" id="api.data_provider" />
+            <argument type="service" id="api.data_provider" on-invalid="null" />
             <argument type="service" id="api.iri_converter" on-invalid="null" />
             <argument type="service" id="doctrine_reflection_deletion_service"/>
 

@@ -22,17 +22,17 @@
             <argument type="service" id="partkeepr.user_preference_service"/>
         </service>
         <service id="partkeepr.user.put" class="PartKeepr\AuthBundle\Action\PutUserAction">
-            <argument type="service" id="api.data_provider"/>
+            <argument type="service" id="api.data_provider" on-invalid="null"/>
             <argument type="service" id="api.serializer" on-invalid="null"/>
             <argument type="service" id="partkeepr.userservice"/>
         </service>
         <service id="partkeepr.user.post" class="PartKeepr\AuthBundle\Action\PostUserAction">
-            <argument type="service" id="api.data_provider"/>
+            <argument type="service" id="api.data_provider" on-invalid="null"/>
             <argument type="service" id="api.serializer" on-invalid="null"/>
             <argument type="service" id="partkeepr.userservice"/>
         </service>
         <service id="partkeepr.user.delete" class="PartKeepr\AuthBundle\Action\DeleteUserAction">
-            <argument type="service" id="api.data_provider"/>
+            <argument type="service" id="api.data_provider" on-invalid="null"/>
             <argument type="service" id="partkeepr.userservice"/>
             <argument type="service" id="partkeepr.user_preference_service"/>
         </service>

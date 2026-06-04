@@ -6,7 +6,7 @@
 
     <services>
         <service id="partkeepr.batchjob.execute" class="PartKeepr\BatchJobBundle\Action\ExecuteBatchJobAction">
-            <argument type="service" id="api.data_provider"/>
+            <argument type="service" id="api.data_provider" on-invalid="null"/>
             <argument type="service" id="api.iri_converter" on-invalid="null"/>
             <argument type="service" id="doctrine.orm.default_entity_manager"/>
             <argument type="service" id="doctrine_reflection_service.search_filter"/>
