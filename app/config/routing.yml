@@ -54,8 +54,3 @@ _export:
 
 _setup:
     resource: "@PartKeeprSetupBundle/Resources/config/routing.yml"
-
-api:
-    resource: "."
-    type:     "api"
-    prefix:   "/api" # Optional
