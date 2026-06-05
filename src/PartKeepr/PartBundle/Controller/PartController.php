@@ -2,8 +2,10 @@
 
 namespace PartKeepr\PartBundle\Controller;
 
+use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\Controller\Annotations\View;
 use FOS\RestBundle\Controller\AbstractFOSRestController;
+use PartKeepr\AuthBundle\Services\UserService;
 use PartKeepr\PartBundle\Entity\Part;
 use PartKeepr\ProjectBundle\Entity\Project;
 use PartKeepr\ProjectBundle\Entity\ProjectRun;
@@ -14,6 +16,20 @@ use Symfony\Component\HttpFoundation\Request;
 
 class PartController extends AbstractFOSRestController
 {
+    private $iriConverter;
+    private UserService $userService;
+    private EntityManagerInterface $entityManager;
+
+    public function __construct(
+        $iriConverter,
+        UserService $userService,
+        EntityManagerInterface $entityManager
+    ) {
+        $this->iriConverter = $iriConverter;
+        $this->userService = $userService;
+        $this->entityManager = $entityManager;
+    }
+
     /**
      * @Routing\Route("/api/parts/massRemoveStock", defaults={"method" = "get","_format" = "json"})
      * @View()
@@ -24,7 +40,7 @@ class PartController extends AbstractFOSRestController
      */
     public function massRemoveStockAction(Request $request)
     {
-        $iriConverter = $this->get('api.iri_converter');
+        $iriConverter = $this->iriConverter;
 
         $removals = json_decode($request->get('removals'));
 
@@ -57,7 +73,7 @@ class PartController extends AbstractFOSRestController
             $projectRuns[$projectInfo->project] = $projectRun;
         }
 
-        $user = $this->get('partkeepr.userservice')->getUser();
+        $user = $this->userService->getUser();
 
         foreach ($removals as $removal) {
             if (!property_exists($removal, 'part')) {
@@ -98,10 +114,10 @@ class PartController extends AbstractFOSRestController
         }
 
         foreach ($projectRuns as $projectRun) {
-            $this->get('doctrine.orm.entity_manager')->persist($projectRun);
+            $this->entityManager->persist($projectRun);
         }
 
-        $this->get('doctrine.orm.entity_manager')->flush();
+        $this->entityManager->flush();
     }
 
     /**
@@ -114,7 +130,7 @@ class PartController extends AbstractFOSRestController
     {
         $dql = "SELECT p.name, p.description, p.valueType, u.name AS unitName, u.symbol AS unitSymbol FROM PartKeepr\PartBundle\Entity\PartParameter p LEFT JOIN p.unit  u GROUP BY p.name, p.description, p.valueType, u.name, u.symbol";
 
-        $query = $this->get("doctrine.orm.default_entity_manager")->createQuery($dql);
+        $query = $this->entityManager->createQuery($dql);
 
         return $query->getArrayResult();
     }
@@ -139,7 +155,7 @@ class PartController extends AbstractFOSRestController
 
         if ($request->query->get("valueType") == "string") {
             $dql = "SELECT p.stringValue AS value FROM PartKeepr\PartBundle\Entity\PartParameter p WHERE p.name = :name AND p.valueType = :valueType GROUP BY p.stringValue";
-            $query = $this->get("doctrine.orm.default_entity_manager")->createQuery($dql);
+            $query = $this->entityManager->createQuery($dql);
             $query->setParameter("name", $request->query->get("name"));
             $query->setParameter("valueType", $request->query->get("valueType"));
 
@@ -147,7 +163,7 @@ class PartController extends AbstractFOSRestController
         } else {
             $dql = "SELECT p.value FROM PartKeepr\PartBundle\Entity\PartParameter p WHERE p.name = :name AND p.valueType = :valueType GROUP BY p.value";
 
-            $query = $this->get("doctrine.orm.default_entity_manager")->createQuery($dql);
+            $query = $this->entityManager->createQuery($dql);
             $query->setParameter("name", $request->query->get("name"));
             $query->setParameter("valueType", $request->query->get("valueType"));
 

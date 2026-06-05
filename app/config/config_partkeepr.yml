@@ -90,3 +90,10 @@ services:
             - "@annotation_reader"
             - "@property_accessor"
         tags:  [ { name: "kernel.event_listener", event: "kernel.view", method: "replaceTemporaryFile", priority: 100 } ]
+
+    PartKeepr\ProjectBundle\Controller\ProjectReportController:
+        public: true
+        arguments:
+            - "@serializer"
+            - "@doctrine.orm.default_entity_manager"
+            - "@partkeepr.part_service"

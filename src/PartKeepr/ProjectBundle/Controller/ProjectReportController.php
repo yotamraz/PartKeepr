@@ -2,15 +2,31 @@
 
 namespace PartKeepr\ProjectBundle\Controller;
 
+use Doctrine\ORM\EntityManagerInterface;
 use PartKeepr\CoreBundle\Action\ActionUtilTrait;
 use FOS\RestBundle\Controller\AbstractFOSRestController;
 use PartKeepr\ProjectBundle\Entity\ProjectPart;
 use PartKeepr\ProjectBundle\Entity\Report;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Serializer\SerializerInterface;
 
 class ProjectReportController extends AbstractFOSRestController
 {
     use ActionUtilTrait;
+
+    private SerializerInterface $apiSerializer;
+    private EntityManagerInterface $entityManager;
+    private $partService;
+
+    public function __construct(
+        SerializerInterface $apiSerializer,
+        EntityManagerInterface $entityManager,
+        $partService
+    ) {
+        $this->apiSerializer = $apiSerializer;
+        $this->entityManager = $entityManager;
+        $this->partService = $partService;
+    }
 
     /**
      * @param Request $request
@@ -22,7 +38,7 @@ class ProjectReportController extends AbstractFOSRestController
     public function createReportAction(Request $request)
     {
         list($resourceType, $format) = $this->extractAttributes($request);
-        $report = $this->get("api.serializer")->deserialize(
+        $report = $this->apiSerializer->deserialize(
             $request->getContent(),
             $resourceType->getEntityClass(),
             $format,
@@ -46,8 +62,8 @@ class ProjectReportController extends AbstractFOSRestController
             }
         }
 
-        $this->get("doctrine.orm.default_entity_manager")->persist($report);
-        $this->get("doctrine.orm.default_entity_manager")->flush();
+        $this->entityManager->persist($report);
+        $this->entityManager->flush();
 
         $response = new \Symfony\Component\HttpFoundation\Response(
             $this->get('serializer')->serialize(
@@ -73,7 +89,7 @@ class ProjectReportController extends AbstractFOSRestController
         /**
          * @var $report Report
          */
-        $report = $this->get("doctrine.orm.default_entity_manager")->getRepository(
+        $report = $this->entityManager->getRepository(
             "PartKeeprProjectBundle:Report"
         )->find($id);
         $this->calculateMissingParts($report);
@@ -110,7 +126,7 @@ class ProjectReportController extends AbstractFOSRestController
             $subParts = [];
 
             if ($reportPart->getPart()->isMetaPart()) {
-                $matchingParts = $this->container->get("partkeepr.part_service")->getMatchingMetaParts(
+                $matchingParts = $this->partService->getMatchingMetaParts(
                     $reportPart->getPart()
                 );
                 foreach ($matchingParts as $matchingPart) {

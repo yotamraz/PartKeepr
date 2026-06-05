@@ -20,6 +20,11 @@
             <argument type="string">%partkeepr.parts.limit%</argument>
             <argument type="string">%partkeepr.parts.internalpartnumberunique%</argument>
         </service>
+        <service id="PartKeepr\PartBundle\Controller\PartController" public="true">
+            <argument type="service" id="api.iri_converter" on-invalid="null"/>
+            <argument type="service" id="partkeepr.userservice"/>
+            <argument type="service" id="doctrine.orm.default_entity_manager"/>
+        </service>
     </services>
 
 </container>
