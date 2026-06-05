@@ -2,7 +2,6 @@
 
 namespace PartKeepr\DoctrineReflectionBundle\Filter;
 
-use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
 use PartKeepr\DoctrineReflectionBundle\Services\FilterService;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -48,28 +47,17 @@ class AdvancedSearchFilter
     private $joins = [];
 
     /**
-     * @var ManagerRegistry
-     */
-    private $managerRegistry;
-
-    /**
-     * @param ManagerRegistry           $managerRegistry
      * @param object                    $iriConverter      IRI converter service
      * @param PropertyAccessorInterface $propertyAccessor
      * @param RequestStack              $requestStack
      * @param FilterService             $filterService
-     * @param null|array                $properties       Null to allow filtering on all properties with the exact
-     *                                                    strategy or a map of property name with strategy.
      */
     public function __construct(
-        ManagerRegistry $managerRegistry,
         $iriConverter,
         PropertyAccessorInterface $propertyAccessor,
         RequestStack $requestStack,
-        FilterService $filterService,
-        array $properties = null
+        FilterService $filterService
     ) {
-        $this->managerRegistry = $managerRegistry;
         $this->requestStack = $requestStack;
         $this->iriConverter = $iriConverter;
         $this->filterService = $filterService;
