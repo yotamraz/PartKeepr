@@ -44,6 +44,9 @@ app/config/parameters_setup.php
 !app/logs/.htaccess
 !app/logs/ignore.json
 
+/var/cache/
+/var/log/
+
 # Python/pytest testing artifacts
 .venv/
 venv/
