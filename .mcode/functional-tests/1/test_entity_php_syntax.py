@@ -6,22 +6,7 @@ the PHP 8.1 attribute syntax is valid and parseable.
 """
 import subprocess
 import pytest
-
-WORKSPACE = "/l2l/workspace/PartKeepr"
-
-ENTITY_FILES = [
-    "src/PartKeepr/CoreBundle/Entity/BaseEntity.php",
-    "src/PartKeepr/CoreBundle/Entity/SystemNotice.php",
-    "src/PartKeepr/CategoryBundle/Entity/AbstractCategory.php",
-    "src/PartKeepr/SiPrefixBundle/Entity/SiPrefix.php",
-    "src/PartKeepr/UnitBundle/Entity/Unit.php",
-    "src/PartKeepr/StockBundle/Entity/StockEntry.php",
-    "src/PartKeepr/CronLoggerBundle/Entity/CronLogger.php",
-    "src/PartKeepr/SystemPreferenceBundle/Entity/SystemPreference.php",
-    "src/PartKeepr/TipOfTheDayBundle/Entity/TipOfTheDay.php",
-    "src/PartKeepr/TipOfTheDayBundle/Entity/TipOfTheDayHistory.php",
-    "src/PartKeepr/FrontendBundle/Entity/GridPreset.php",
-]
+from conftest import WORKSPACE, ENTITY_FILES
 
 
 def run_php_lint(filepath):
