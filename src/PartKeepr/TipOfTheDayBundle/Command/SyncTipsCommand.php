@@ -9,22 +9,23 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 class SyncTipsCommand extends Command
 {
-    private ?ContainerInterface $container;
+    private ContainerInterface $container;
 
-    public function __construct(?ContainerInterface $container = null)
+    public function __construct(ContainerInterface $container)
     {
         $this->container = $container;
         parent::__construct();
     }
 
-    protected function configure()
+    public function configure()
     {
+        parent::configure();
         $this
             ->setName('partkeepr:cron:synctips')
             ->setDescription('Synchronizes the tips from the PartKeepr website');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output): int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->container->get('partkeepr.tip_of_the_day_service')->syncTips();
         $this->container->get('partkeepr.cronlogger_service')->markCronRun('partkeepr:cron:synctips');
